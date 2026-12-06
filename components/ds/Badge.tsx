@@ -16,8 +16,8 @@ export function TrustChip({ children, rating }: { children: ReactNode; rating?: 
 export function SkillTags({ tags }: { tags: readonly string[] }) {
   return (
     <ul className="skill-tags" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-      {tags.map((t) => (
-        <li key={t} className="skill-tag">
+      {tags.map((t, i) => (
+        <li key={`${t}-${i}`} className="skill-tag">
           {t}
         </li>
       ))}

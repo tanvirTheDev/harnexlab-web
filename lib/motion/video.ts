@@ -8,7 +8,6 @@ import { register } from './registry';
 const MAX_PLAYING = 4;
 export function videoOrchestrator(): void {
   const slots = $$<HTMLVideoElement>('[data-video-slot]');
-  if (!slots.length) return;
   const playing = new Set<HTMLVideoElement>();
   const ratio = new Map<HTMLVideoElement, number>();
   const want = new Set<HTMLVideoElement>();
@@ -41,6 +40,15 @@ export function videoOrchestrator(): void {
     { rootMargin: '200px 0px', threshold: [0, 0.25, 0.75] },
   );
   slots.forEach((s) => io.observe(s));
+  // Slots that arrive later (route change, filter swap, "Load more") join the same controller.
+  const mo = new MutationObserver((muts) => {
+    for (const m of muts)
+      m.addedNodes.forEach((n) => {
+        if (!(n instanceof HTMLElement)) return;
+        (n.matches('[data-video-slot]') ? [n] : [...n.querySelectorAll<HTMLVideoElement>('[data-video-slot]')]).forEach((v) => io.observe(v));
+      });
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
   const onVis = () => {
     if (document.hidden) {
       playing.forEach((v) => v.pause());
@@ -52,6 +60,7 @@ export function videoOrchestrator(): void {
   document.addEventListener('visibilitychange', onVis);
   register(() => {
     io.disconnect();
+    mo.disconnect();
     document.removeEventListener('visibilitychange', onVis);
     playing.forEach((v) => v.pause());
     playing.clear();

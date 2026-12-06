@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import Link from "next/link";
+import { notFound } from "next/navigation";
 import '@/styles/styleguide.css';
 import {
   Badge, Breadcrumb, Button, ChipGroup, ChipRow, ConfidentialChip, FaqAccordion, FilterChipLink, FormSuccess,
@@ -131,7 +132,7 @@ export default function Styleguide() {
           </div>
           <h3 className="sg-h3">Info row (the one blurred card)</h3>
           <InfoCard rows={[
-            { label: 'Client', value: '[Client name]' }, { label: 'Category', value: <a href="/work/ai-automation">AI &amp; Automation</a> },
+            { label: 'Client', value: '[Client name]' }, { label: 'Category', value: <Link href="/work/ai-automation" prefetch={false}>AI &amp; Automation</Link> },
             { label: 'Industry', value: <a href="/industries/healthcare">Healthcare</a> }, { label: 'Country', value: '[Country]' },
             { label: 'Timeline', value: '[__ weeks]' }, { label: 'Services', value: '[Services]' }, { label: 'Live link', value: <a href="[live-url]" rel="noopener">[live-url]</a> },
           ]} />
