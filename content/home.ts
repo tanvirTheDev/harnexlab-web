@@ -17,6 +17,8 @@ export const hero = {
 
 /* ---------- H3 · Team (25 placeholder members; real photos + consented videos required pre-publish) ---------- */
 export const team = {
+  eyebrow: 'The people who do the work',
+  sub: 'Senior engineers, designers and strategists. Open any card to meet them.',
   title: '25 people. 15 years each.',
   moreLabel: 'Meet the Lab',
   moreHref: '/lab',
