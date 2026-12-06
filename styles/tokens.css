@@ -1,0 +1,235 @@
+/* ============================================================
+   Harnexlab Design Tokens — tokens.css
+   Phase C · 2026-12-03 · Source of truth: PRD §7
+   Layer 1 = BASE (PRD verbatim, never alter)
+   Layer 2 = EXTENSION (derived; see tokens.json for rationale)
+   Size budget: part of the 50KB HTML+critical-CSS gzip budget.
+   Raw ≈ 6KB → ≈1.6KB gzip. No @import, no dependencies.
+   ============================================================ */
+
+:root {
+  /* ---------- BASE · PRD §7 VERBATIM ---------- */
+  --bg: #0A0A0A;            /* Main background (dark mode default) */
+  --bg-2: #141418;          /* Alternate sections */
+  --text: #F5F3EF;          /* Main text */
+  --text-muted: #A8A6A1;    /* Secondary text */
+  --orange: #FF4F00;        /* CTAs, neon light, key words */
+  --orange-glow: rgba(255,79,0,.45); /* Neon shadow and glow */
+  --glass: rgba(255,255,255,.06);    /* Glass card fill */
+  --glass-border: rgba(255,255,255,.14); /* Glass card border */
+
+  /* PRD radius: 12 button / 20 card / 32 large panel */
+  --radius-button: 12px;
+  --radius-card: 20px;
+  --radius-panel: 32px;
+
+  /* PRD fonts */
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* ---------- EXTENSION · color semantics ---------- */
+  /* CTA label: dark ink. White-on-orange = 3.30:1 FAILS AA body. See color-system.md */
+  --cta-text: #0A0A0A;
+  --on-orange: #0A0A0A;
+  --focus-ring: var(--orange);          /* 6.01:1 vs --bg (non-text 3:1 PASS) */
+  --focus-ring-on-orange: #FFFFFF;      /* 3.30:1 vs --orange (non-text 3:1 PASS) */
+  --error: #FF6B57;                     /* 7.06:1 vs --bg */
+  --success: #5BD98A;                   /* 11.07:1 vs --bg */
+  /* TWO-TIER GLOW (Lead ruling R-M4)
+     Tier 1 · section backdrop glow: alpha CAPPED at .16. Text MAY sit over it:
+       worst case = glass over stacked orange+purple @.16 → --text 11.29:1, --text-muted 5.14:1 (body PASS),
+       --orange 3.79:1 (LARGE TEXT ONLY). See color-system.md §3.
+     Tier 2 · neon --orange-glow (.45): CTA / active filter / hero accents ONLY. NEVER under text. */
+  --glow-section-alpha-max: .16;
+  --glow-orange-section: rgba(255,79,0,.16);
+  --glow-purple-section: rgba(120,60,255,.16);
+  --glow-purple: var(--glow-purple-section);  /* back-compat alias — was .30, now capped at tier-1 .16 */
+
+  /* Opaque fallbacks = computed glass composites (weak devices, no blur) */
+  --glass-opaque-fallback: #191919;     /* --glass over --bg */
+  --glass-opaque-fallback-2: #222226;   /* --glass over --bg-2 */
+
+  /* ---------- EXTENSION · spacing (4px base, logical props only) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --container-max: 1280px;
+  --container-gutter: var(--space-4);
+  --section-block: var(--space-8);
+
+  /* ---------- EXTENSION · type scale (see typography.md) ---------- */
+  --display-size: clamp(2.5rem, 6vw, 4rem);
+  --display-height: 1.05;
+  --h1-size: clamp(2rem, 4vw, 3rem);
+  --h1-height: 1.15;
+  --h2-size: clamp(1.75rem, 3vw, 2.25rem);
+  --h2-height: 1.2;
+  --h3-size: clamp(1.375rem, 2vw, 1.75rem);
+  --h3-height: 1.25;
+  --h4-size: 1.25rem;
+  --h4-height: 1.3;
+  --body-lg-size: 1.125rem;
+  --body-lg-height: 1.55;
+  --body-size: 1rem;
+  --body-height: 1.6;
+  --small-size: 0.875rem;
+  --small-height: 1.5;
+  --caption-size: 0.75rem;
+  --caption-height: 1.4;
+  --stat-size: clamp(2.25rem, 5vw, 3.5rem);
+  --stat-height: 1;
+  --tracking-tight: -0.02em;
+  --tracking-heading: -0.01em;
+  --tracking-caption: 0.08em;
+
+  /* ---------- EXTENSION · shadow + glow ---------- */
+  --shadow-neon: 0 0 24px var(--orange-glow);        /* PRD-fixed. CTAs / active filters / hero ONLY */
+  --shadow-neon-hover: 0 0 32px var(--orange-glow);  /* hover of already-neon elements only */
+  --shadow-card: 0 8px 32px rgba(0,0,0,.4);          /* modal / dropdown elevation */
+  --shadow-header: 0 1px 0 var(--glass-border);
+
+  /* ---------- EXTENSION · z-index ---------- */
+  --z-glow: 0;
+  --z-content: 10;
+  --z-sticky-filter: 80;
+  --z-header: 100;
+  --z-dropdown: 200;
+  --z-modal-scrim: 300;
+  --z-modal: 310;
+  --z-cookie: 400;
+
+  /* ---------- EXTENSION · transitions (values only — Phase D owns timelines) ----------
+     transform/opacity-only animation policy (PRD §7). Never animate layout props. */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;   /* header shrink ≤200ms (02-navigation §1.3) */
+  --duration-slow: 250ms;   /* header hide/reveal ≤250ms */
+  --duration-enter: 400ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ---------- EXTENSION · layout reference ---------- */
+  --header-h-expanded: 80px;  /* PRD/nav §1.3 */
+  --header-h-compact: 56px;
+  --tap-target-min: 44px;     /* WCAG 2.2 target size */
+}
+
+/* Responsive spacing overrides (kept outside :root — no CSS nesting dependency) */
+@media (min-width: 768px) {
+  :root { --container-gutter: var(--space-5); }
+}
+@media (min-width: 1440px) {
+  :root {
+    --container-gutter: var(--space-6);
+    --section-block: var(--space-9);
+  }
+}
+
+/* ============================================================
+   Reduced motion: durations collapse to ~0. Static complete
+   parallel experience — content never hidden behind motion.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+    --duration-enter: 0.01ms;
+  }
+}
+
+/* ============================================================
+   Shared recipes (reference implementations — copy, don't @import)
+   ============================================================ */
+
+/* Glass recipe — PRD §7 verbatim */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-radius: var(--radius-card);
+}
+
+/* Weak-device opaque fallback: identical layout, no blur.
+   Applied via class from device-memory/hardware-concurrency heuristic
+   or @supports negation. */
+.no-blur .glass,
+.glass--opaque {
+  background: var(--glass-opaque-fallback);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+@supports not ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
+  .glass {
+    background: var(--glass-opaque-fallback);
+  }
+}
+
+/* Neon — CTAs, active filters, hero ONLY */
+.neon {
+  box-shadow: var(--shadow-neon);
+}
+
+/* Neon HOVER — reusable opacity-swap pattern (Lead ruling R-M12).
+   box-shadow is NEVER transitioned. The brighter hover glow lives on a
+   pre-composed ::after layer; only its OPACITY animates (compositor-only).
+   Usage: add .neon-hover to any already-neon element (.btn--primary, active chip).
+   Element must not set overflow:hidden (would clip the outer glow). */
+.neon-hover {
+  position: relative;
+  isolation: isolate;
+}
+.neon-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-neon-hover);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+  pointer-events: none;
+  z-index: -1;
+}
+.neon-hover:hover::after,
+.neon-hover.is-hover::after { opacity: 1; }
+.neon-hover:disabled::after,
+.neon-hover[aria-disabled="true"]::after { opacity: 0; }
+
+/* Surface HOVER for non-neon cards — same pattern, inner highlight (inside the
+   box, so it survives overflow:hidden on media cards). Opacity-only. */
+.surface-hover { position: relative; }
+.surface-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(255,255,255,.04);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+  pointer-events: none;
+}
+.surface-hover:hover::after,
+.surface-hover.is-hover::after { opacity: 1; }
+
+/* Visible focus ring — every interactive element */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: inherit;
+}
+/* CANONICAL (QA M3): every orange-fill control is a .btn--primary and its
+   focus ring flips to white. Evidence: white ring vs neon-glow composite
+   9.89:1; orange ring vs same composite 3.00:1 (borderline). Header CTA,
+   form submit and mobile-menu CTA are .btn--primary compositions. */
+.btn--primary:focus-visible {
+  outline-color: var(--focus-ring-on-orange);
+  outline-offset: 3px; /* clears the neon glow */
+}

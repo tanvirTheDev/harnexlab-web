@@ -1,0 +1,51 @@
+import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
+import { SkipLink } from '@/components/SkipLink';
+import { MotionBoot } from '@/components/motion/MotionBoot';
+import '@/styles/globals.css';
+
+const spaceGrotesk = localFont({
+  src: [
+    { path: './fonts/space-grotesk-latin-600-normal.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/space-grotesk-latin-700-normal.woff2', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-sg',
+  display: 'swap',
+  preload: true,
+});
+
+const inter = localFont({
+  src: [
+    { path: './fonts/inter-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/inter-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/inter-latin-600-normal.woff2', weight: '600', style: 'normal' },
+  ],
+  variable: '--font-inter',
+  display: 'swap',
+  preload: true,
+});
+
+export const metadata: Metadata = {
+  title: 'Harnexlab: Complex in. Simple out.',
+  description:
+    'Harnexlab turns complex business work into simple, controlled systems with AI and harness engineering.',
+  // Staging: placeholders live here. Remove only after real content passes the pre-publish check.
+  robots: { index: false, follow: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#0A0A0A',
+  colorScheme: 'dark',
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`}>
+      <body>
+        <SkipLink />
+        {children}
+        <MotionBoot />
+      </body>
+    </html>
+  );
+}
