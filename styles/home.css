@@ -25,6 +25,14 @@
     radial-gradient(80% 60% at 50% 18%, rgba(255, 79, 0, 0.16), transparent 70%),
     linear-gradient(180deg, rgba(10, 10, 10, 0.62) 0%, rgba(10, 10, 10, 0.4) 38%, rgba(10, 10, 10, 0.82) 100%);
 } /* R-M15: .62/.40/.82 dark floor under nav + headline over ANY frame; brand overlay = the .16 radial */
+.hero-overlay::after { /* Tier 1 / pre-WebGL: calm backdrop behind the logo (the shader does this itself once drawing) */
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(min(36vw, 480px) min(34vw, 460px) at 74% 52%, rgba(8, 10, 16, 0.55), rgba(8, 10, 16, 0.28) 55%, transparent 100%);
+  transition: opacity 0.6s ease-out;
+}
+.hero[data-gl='on'] .hero-overlay::after { opacity: 0; }
+@media (max-width: 1023px) { .hero-overlay::after { background: radial-gradient(min(40vw, 360px) min(38vw, 340px) at 76% 52%, rgba(8, 10, 16, 0.55), rgba(8, 10, 16, 0.28) 55%, transparent 100%); } }
+@media (max-width: 767px) { .hero-overlay::after { background: radial-gradient(240px 220px at 50% calc(100% - 150px), rgba(8, 10, 16, 0.55), rgba(8, 10, 16, 0.28) 55%, transparent 100%); } }
 .hero-inner { position: relative; z-index: 2; max-inline-size: 1280px; margin-inline: auto; inline-size: 100%; padding-inline: var(--pad); }
 .hero h1 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1.05; font-weight: 700; max-inline-size: 14ch; }
 .hero .sub { font-size: clamp(16px, 1.6vw, 19px); margin-block: 18px 28px; max-inline-size: 56ch; color: var(--text); } /* R-M15 */

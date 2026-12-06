@@ -82,7 +82,11 @@ vec2 coverUv(vec2 uv){
 }
 vec3 vid(vec2 pPx){ // pPx in css px, y down
   vec2 uv = vec2(pPx.x / uRes.x, 1. - pPx.y / uRes.y);
-  return texture2D(uTex, coverUv(clamp(uv, 0., 1.))).rgb;
+  vec3 c = texture2D(uTex, coverUv(clamp(uv, 0., 1.))).rgb;
+  // calm backdrop where the mark sits: busy detail recedes so the logo reads first
+  vec2 r = (pPx - uMark.xy) / uMark.z;
+  float calm = 1. - .5 * (1. - smoothstep(.35, 1.25, length(r * vec2(.9, 1.15))));
+  return c * calm;
 }
 
 void main(){
@@ -117,15 +121,21 @@ void main(){
   float rimK0 = pow(1. - t, 2.2);
   vec2 off = g * rimK0 * S * .22;                         // css px, y down
   vec2 pc = uMark.xy + (ps - uMark.xy) * .90;           // slight magnification
-  vec3 col;
-  if (uFull > .5) {
-    col.r = vid(pc + off * 1.00).r;
-    col.g = vid(pc + off * 1.07).g;
-    col.b = vid(pc + off * 1.14).b;
-    vec3 frost = (vid(pc + off + vec2(6., 0.)) + vid(pc + off - vec2(6., 0.)) + vid(pc + off + vec2(0., 6.)) + vid(pc + off - vec2(0., 6.))) * .25;
-    col = mix(col, frost, .35);
-  } else {
-    col = vid(pc + off);
+  vec3 col = base;
+  if (inside > .001) {
+    vec2 q0 = pc + off;
+    if (uFull > .5) {
+      col.r = vid(q0 + off * .00).r;
+      col.g = vid(q0 + off * .07).g;
+      col.b = vid(q0 + off * .14).b;
+    } else {
+      col = vid(q0);
+    }
+    // frosted glass: wide 8-tap blur so the glass reads smooth, not like a window onto busy footage
+    float fr = S * .02;
+    vec3 frost = (vid(q0 + vec2(fr, 0.)) + vid(q0 - vec2(fr, 0.)) + vid(q0 + vec2(0., fr)) + vid(q0 - vec2(0., fr))
+               + vid(q0 + vec2(fr, fr) * .7) + vid(q0 - vec2(fr, fr) * .7) + vid(q0 + vec2(fr, -fr) * .7) + vid(q0 - vec2(fr, -fr) * .7)) * .125;
+    col = mix(col, frost, uFull > .5 ? .72 : .6);
   }
   vec3 orange = vec3(1., .31, 0.);
   // orange wedge: warm glass, still refracting the video; black triangle: smoked glass with a bright edge
