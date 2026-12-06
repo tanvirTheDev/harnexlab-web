@@ -253,6 +253,8 @@ export function startHeroScene(o: HeroSceneOpts): () => void {
   const full = tier === 3;
   const fine = matchMedia('(pointer: fine)').matches && matchMedia('(hover: hover)').matches;
 
+  // Belt and braces: the canvas must never be able to size its own section (runaway ResizeObserver loop if CSS is missing).
+  canvas.style.cssText += ';position:absolute;inset:0;width:100%;height:100%';
   const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
   const maxDpr = full ? 1.5 : 1.25;
   const minDpr = 0.6;
