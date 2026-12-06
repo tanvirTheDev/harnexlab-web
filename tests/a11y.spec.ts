@@ -5,7 +5,7 @@ import { ROUTES } from './routes';
 for (const route of ROUTES) {
   test(`axe: ${route}`, async ({ page }) => {
     await page.goto(route);
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
@@ -14,7 +14,7 @@ for (const route of ROUTES) {
 
   test(`no horizontal scroll: ${route}`, async ({ page }) => {
     await page.goto(route);
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     const { sw, cw } = await page.evaluate(() => ({
       sw: document.documentElement.scrollWidth,
       cw: document.documentElement.clientWidth,
@@ -34,7 +34,7 @@ async function jsCount(page: import('@playwright/test').Page, url: string) {
   const scripts = new Set<string>();
   page.on('response', (r) => r.url().includes('/_next/static') && r.url().endsWith('.js') && scripts.add(r.url()));
   await page.goto(url);
-  await page.waitForLoadState('networkidle');
+  await page.waitForLoadState('load');
   await page.waitForTimeout(500);
   return scripts.size;
 }

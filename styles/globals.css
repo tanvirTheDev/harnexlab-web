@@ -53,6 +53,13 @@
   --font-body: var(--font-inter), 'Inter', system-ui, sans-serif;
 }
 
+/* Layout vars kept out of tokens.css (verbatim). --pad = hi-fi page gutter. */
+:root {
+  --pad: clamp(20px, 5vw, 80px);
+  --header-h: var(--header-h-expanded);
+}
+@media (max-width: 767px) { :root { --header-h: 64px; } }
+
 html {
   background: var(--bg);
   color: var(--text);
@@ -61,6 +68,12 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
 }
+/* Reserve header space so compact/hide never shifts layout. Home hero opts out with .main--flush. */
+#main { padding-block-start: var(--header-h); }
+#main.main--flush { padding-block-start: 0; }
+[id] { scroll-margin-block-start: calc(var(--header-h-compact) + var(--space-4)); }
+html.menu-open { overflow: hidden; }
+
 body {
   margin: 0;
   min-block-size: 100dvh;

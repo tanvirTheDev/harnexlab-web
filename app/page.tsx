@@ -1,6 +1,6 @@
 export default function Home() {
   return (
-    <main id="main" className="container" style={{ paddingBlock: 'var(--space-9)' }}>
+    <main id="main" className="container" style={{ paddingBlockStart: 'calc(var(--header-h) + var(--space-9))', paddingBlockEnd: 'var(--space-9)' }}>
       <h1
         style={{
           fontSize: 'var(--display-size)',

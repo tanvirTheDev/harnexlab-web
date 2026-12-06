@@ -49,7 +49,7 @@ const b = await chromium.launch();
 let bad = 0, miss = 0;
 for (const w of [1440, 390]) {
   const app = await b.newPage({ viewport: { width: w, height: 900 } });
-  await app.goto('http://localhost:3100/styleguide'); await app.waitForLoadState('networkidle');
+  await app.goto('http://localhost:3100/styleguide'); await app.waitForLoadState('load');
   for (const [name, file, dsSel, appSel] of PAIRS) {
     const ds = await b.newPage({ viewport: { width: w, height: 900 } });
     await ds.goto('file://' + path.join(DS, file + '.html')); 

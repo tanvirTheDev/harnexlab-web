@@ -27,7 +27,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
 export default function Styleguide() {
   if (OFF) notFound();
   return (
-    <main id="main" className="container sg" style={{ paddingBlock: 'var(--space-8)' }}>
+    <main id="main" className="container sg" style={{ paddingBlockStart: 'calc(var(--header-h) + var(--space-8))', paddingBlockEnd: 'var(--space-8)' }}>
       <h1 style={{ fontSize: 'var(--h1-size)', lineHeight: 'var(--h1-height)' }}>Styleguide</h1>
       <p className="note">
         All 11 DS components in every state. Simulated states use the DS <code>.is-hover</code> / <code>.is-focus</code> / <code>.is-active</code> classes; live states work too, so Tab through. Staging only.
@@ -219,7 +219,7 @@ export default function Styleguide() {
       <section id="footer" className="sg-section" aria-labelledby="h-footer">
         <h2 className="sg-h2" id="h-footer">Footer</h2>
         <p className="note">Badge slot is off at launch and the deck button is hidden until a deck exists.</p>
-        <SiteFooter />
+        <SiteFooter labelSuffix=" (specimen)" />
       </section>
     </main>
   );

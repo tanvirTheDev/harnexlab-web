@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/styleguide');
-  await page.waitForLoadState('networkidle');
+  await page.waitForLoadState('load');
 });
 
 test('video modal: opens on click, traps focus, Esc closes, focus returns, never autoplays', async ({ page }) => {

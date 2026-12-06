@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { SkipLink } from '@/components/SkipLink';
+import { HeaderShell, SiteFooter } from '@/components/ds';
 import { MotionBoot } from '@/components/motion/MotionBoot';
 import '@/styles/globals.css';
 
@@ -40,10 +41,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`}>
+    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
         <SkipLink />
+        <HeaderShell />
         {children}
+        <SiteFooter />
         <MotionBoot />
       </body>
     </html>

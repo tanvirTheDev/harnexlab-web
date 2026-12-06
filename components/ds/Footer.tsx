@@ -1,3 +1,4 @@
+import { FooterAccordion } from './FooterAccordion';
 import Link from 'next/link';
 import { companyLinks, site } from '@/content/site';
 import { industries, visibleCategories } from '@/content/taxonomy';
@@ -7,15 +8,15 @@ import { Badge } from './Badge';
 type BadgeData = { label: string; href: string };
 
 /** Footer = canonical NAP surface. Only visible taxonomy renders. Mobile columns collapse via native <details>. */
-export function SiteFooter({ badges = [] }: { badges?: BadgeData[] }) {
+export function SiteFooter({ badges = [], labelSuffix = '' }: { badges?: BadgeData[]; labelSuffix?: string }) {
   const col = (title: string, links: { label: string; href: string }[]) => (
-    <nav className="footer-col" aria-label={title}>
+    <nav className="footer-col" aria-label={title + labelSuffix}>
       <details open>
         <summary>{title}</summary>
         <ul>
           {links.map((l) => (
             <li key={l.href + l.label}>
-              <Link href={l.href}>{l.label}</Link>
+              <Link prefetch={false} href={l.href}>{l.label}</Link>
             </li>
           ))}
         </ul>
@@ -24,6 +25,7 @@ export function SiteFooter({ badges = [] }: { badges?: BadgeData[] }) {
   );
   return (
     <footer className="site-footer">
+      <FooterAccordion />
       <div className="footer-inner">
         <div className="footer-top">
           <div className="footer-id">
@@ -73,13 +75,15 @@ export function SiteFooter({ badges = [] }: { badges?: BadgeData[] }) {
         <div className="footer-legal">
           <span>© 2026 {site.name}</span>
           <span style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link prefetch={false} href="/privacy-policy">Privacy Policy</Link>
             <a href="#cookie-preferences" data-cookie-preferences>
               Cookie preferences
             </a>
           </span>
         </div>
       </div>
+      {/* Collapse accordions before first paint on narrow screens (prevents CLS); FooterAccordion keeps it in sync on resize. */}
+      <script dangerouslySetInnerHTML={{ __html: "if(matchMedia('(max-width:600px)').matches)document.querySelectorAll('footer.site-footer .footer-col details').forEach(function(d){d.open=false})" }} />
     </footer>
   );
 }

@@ -10,3 +10,4 @@ export * from './Form';
 export * from './Header';
 export * from './MobileMenu';
 export * from './Footer';
+export * from './HeaderShell';
