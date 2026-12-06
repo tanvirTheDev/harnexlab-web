@@ -17,6 +17,8 @@ Stock people are never presented as Harnexlab staff or clients.
 | `postCover2` | `home/post-2.avif` (frame) | Mixkit | Mixkit | https://mixkit.co/free-stock-video/traveling-through-a-tunnel-of-black-cubes-in-3d-31497/ | **Unverified: likely Restricted, replace before launch** | No |
 | `postCover3` | `home/post-3.avif` (frame) | Mixkit | Mixkit | https://mixkit.co/free-stock-video/blue-crystal-like-light-leak-overlay-47282/ | **Unverified: likely Restricted, replace before launch** | No |
 
+| `heroLoop` alternative (`HERO_VARIANT='flow'`) | `hero-flow/*` | Mixkit | Mixkit | https://mixkit.co/free-stock-video/scrambled-dots-and-lines-within-a-sphere-of-dots-31771/ | **Mixkit Restricted License: free 720p is personal use only. Design-review placeholder; buy Envato 4K or replace before launch** | No |
+
 Hero re-encode: source is the free 720p file (25 fps, 14.3 s). Last 1.5 s crossfaded into the first 1.5 s, slowed 1.3x, darkened and desaturated, audio removed, via `.media-src/encode-hero.sh`. File names keep `1080` for code compatibility; content is 720p until the 4K version is bought.
 
 Home card loops and covers are re-encoded by `.media-src/encode-cards.sh` (6 s, 960 px, no audio; each ≤ 650 KB). Team, culture and day-video slots stay bracketed placeholders: no stock people are ever shown as staff.

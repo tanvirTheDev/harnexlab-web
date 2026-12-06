@@ -28,45 +28,90 @@ export type VideoAsset = {
 
 export type MediaAsset = ImageAsset | VideoAsset;
 
+/**
+ * Hero look. 'hallway' = blue data-center corridor (Mixkit 23282); 'flow' = abstract dots-and-lines network (Mixkit 31771).
+ * Both are personal-use-only placeholders: replace/purchase before launch (see public/media/CREDITS.md).
+ * Switch back and forth by changing this one value.
+ */
+const HERO_VARIANT: 'hallway' | 'flow' = 'flow';
+const hallLoop: VideoAsset = {
+  kind: 'video',
+  sources: [
+    { src: '/media/hero/hero-720.mp4', type: 'video/mp4', media: '(max-width: 767px)' },
+    { src: '/media/hero/hero-1080.webm', type: 'video/webm' },
+    { src: '/media/hero/hero-1080.mp4', type: 'video/mp4' },
+  ],
+  poster: {
+    kind: 'image',
+    src: '/media/hero/hero-poster-1920.avif',
+    alt: '',
+    width: 1920,
+    height: 1080,
+    placeholder: true,
+    hasPeople: false,
+  },
+  durationSec: 16.5,
+  placeholder: true,
+  hasPeople: false,
+  credit: {
+    source: 'mixkit',
+    author: 'Mixkit',
+    url: 'https://mixkit.co/free-stock-video/bluish-data-center-hallway-23282/',
+    license: 'Mixkit Restricted License (personal use only). Placeholder: buy Envato 4K or replace before launch',
+  },
+};
+const hallPosterSmall: ImageAsset = {
+  kind: 'image',
+  src: '/media/hero/hero-poster-960.avif',
+  alt: '',
+  width: 960,
+  height: 540,
+  placeholder: true,
+  hasPeople: false,
+};
+const flowLoop: VideoAsset = {
+  kind: 'video',
+  sources: [
+    { src: '/media/hero-flow/hero-720.mp4', type: 'video/mp4', media: '(max-width: 767px)' },
+    { src: '/media/hero-flow/hero-1080.webm', type: 'video/webm' },
+    { src: '/media/hero-flow/hero-1080.mp4', type: 'video/mp4' },
+  ],
+  poster: {
+    kind: 'image',
+    src: '/media/hero-flow/hero-poster-1920.avif',
+    alt: '',
+    width: 1920,
+    height: 1080,
+    placeholder: true,
+    hasPeople: false,
+  },
+  durationSec: 18.6,
+  placeholder: true,
+  hasPeople: false,
+  credit: {
+    source: 'mixkit',
+    author: 'Mixkit',
+    url: 'https://mixkit.co/free-stock-video/scrambled-dots-and-lines-within-a-sphere-of-dots-31771/',
+    license: 'Mixkit Restricted License (personal use only). Placeholder: buy Envato 4K or replace before launch',
+  },
+};
+const flowPosterSmall: ImageAsset = {
+  kind: 'image',
+  src: '/media/hero-flow/hero-poster-960.avif',
+  alt: '',
+  width: 960,
+  height: 540,
+  placeholder: true,
+  hasPeople: false,
+};
+const heroHallway = { loop: hallLoop, posterSmall: hallPosterSmall };
+const heroFlow = { loop: flowLoop, posterSmall: flowPosterSmall };
+
 /** Filled in from Step 4 onward. Keys are stable slots, not file names. */
 export const media = {
-  /** Home H2 hero loop. People-free abstract light bokeh; loop is crossfaded to be seamless (see .media-src/encode-hero.sh). */
-  heroLoop: {
-    kind: 'video',
-    sources: [
-      { src: '/media/hero/hero-720.mp4', type: 'video/mp4', media: '(max-width: 767px)' },
-      { src: '/media/hero/hero-1080.webm', type: 'video/webm' },
-      { src: '/media/hero/hero-1080.mp4', type: 'video/mp4' },
-    ],
-    poster: {
-      kind: 'image',
-      src: '/media/hero/hero-poster-1920.avif',
-      alt: '',
-      width: 1920,
-      height: 1080,
-      placeholder: true,
-      hasPeople: false,
-    },
-    durationSec: 10.96,
-    placeholder: true,
-    hasPeople: false,
-    credit: {
-      source: 'mixkit',
-      author: 'Mixkit',
-      url: 'https://mixkit.co/free-stock-video/lights-reflecting-off-of-disco-ball-1357/',
-      license: 'Mixkit Free License (commercial use, no attribution required)',
-    },
-  },
-  /** Smaller AVIF poster for ≤767px (same frame). */
-  heroPosterSmall: {
-    kind: 'image',
-    src: '/media/hero/hero-poster-960.avif',
-    alt: '',
-    width: 960,
-    height: 540,
-    placeholder: true,
-    hasPeople: false,
-  },
+  /** Home H2 hero loop + small poster: pick the look with HERO_VARIANT above. */
+  heroLoop: HERO_VARIANT === 'flow' ? heroFlow.loop : heroHallway.loop,
+  heroPosterSmall: HERO_VARIANT === 'flow' ? heroFlow.posterSmall : heroHallway.posterSmall,
   /** Home H4 project card 1: people-free abstract loop (placeholder for a real case-study loop). */
   projectLoop1: {
     kind: 'video',
