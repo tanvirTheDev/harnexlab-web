@@ -6,7 +6,7 @@ Stock people are never presented as Harnexlab staff or clients.
 
 | Slot key | File | Source | Author | URL | Licence | People? |
 |---|---|---|---|---|---|---|
-| `heroLoop` (+ `heroPosterSmall`) | `hero/hero-1080.webm`, `hero/hero-1080.mp4`, `hero/hero-720.mp4`, `hero/hero-poster-1920.avif`, `hero/hero-poster-960.avif` | Mixkit | Mixkit | https://mixkit.co/free-stock-video/lights-reflecting-off-of-disco-ball-1357/ | Mixkit Stock Video Free License (commercial OK, checked 2026-12-07) | No |
+| `heroLoop` (+ `heroPosterSmall`) | `hero/hero-1080.webm`, `hero/hero-1080.mp4`, `hero/hero-720.mp4`, `hero/hero-poster-1920.avif`, `hero/hero-poster-960.avif` | Mixkit | Mixkit | https://mixkit.co/free-stock-video/bluish-data-center-hallway-23282/ | **Mixkit Restricted License: free 720p is personal use only. Placeholder chosen by the owner 2026-12-07; buy the Envato 4K version (or swap to Pexels/Coverr) before launch** | No |
 | `projectLoop1` | `home/project-1.mp4`, `home/project-1-poster.avif` | Mixkit | Mixkit | https://mixkit.co/free-stock-video/tunnels-made-of-forms-with-lines-of-red-light-35644/ | **Mixkit Restricted License: personal use only (checked 2026-12-07). NOT cleared for launch, replace** | No |
 | `projectLoop2` | `home/project-2.mp4`, `home/project-2-poster.avif` | Mixkit | Mixkit | https://mixkit.co/free-stock-video/neon-shapes-texture-background-video-35338/ | **Mixkit Restricted License: personal use only (checked 2026-12-07). NOT cleared for launch, replace** | No |
 | `projectLoop3` | `home/project-3.mp4`, `home/project-3-poster.avif` | Mixkit | Mixkit | https://mixkit.co/free-stock-video/triangular-tunnel-with-blue-lights-in-its-walls-34317/ | **Mixkit Restricted License: personal use only (checked 2026-12-07). NOT cleared for launch, replace** | No |
@@ -17,7 +17,7 @@ Stock people are never presented as Harnexlab staff or clients.
 | `postCover2` | `home/post-2.avif` (frame) | Mixkit | Mixkit | https://mixkit.co/free-stock-video/traveling-through-a-tunnel-of-black-cubes-in-3d-31497/ | **Unverified: likely Restricted, replace before launch** | No |
 | `postCover3` | `home/post-3.avif` (frame) | Mixkit | Mixkit | https://mixkit.co/free-stock-video/blue-crystal-like-light-leak-overlay-47282/ | **Unverified: likely Restricted, replace before launch** | No |
 
-Hero re-encode: source is the 1080p original (24 fps, 12.46 s). The last 1.5 s is crossfaded into the first 1.5 s for a seamless 10.96 s loop, audio removed, encoded with `.media-src/encode-hero.sh`. Placeholder: the owner can replace by changing `heroLoop` in `content/media.ts`.
+Hero re-encode: source is the free 720p file (25 fps, 14.3 s). Last 1.5 s crossfaded into the first 1.5 s, slowed 1.3x, darkened and desaturated, audio removed, via `.media-src/encode-hero.sh`. File names keep `1080` for code compatibility; content is 720p until the 4K version is bought.
 
 Home card loops and covers are re-encoded by `.media-src/encode-cards.sh` (6 s, 960 px, no audio; each ≤ 650 KB). Team, culture and day-video slots stay bracketed placeholders: no stock people are ever shown as staff.
 
