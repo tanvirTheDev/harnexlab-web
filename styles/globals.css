@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './tokens.css';
+@import './components.css';
 
 /* Map DS tokens into Tailwind v4 by reference. Never hard-code values here. */
 @theme inline {
@@ -70,24 +71,6 @@ body {
 }
 h1, h2, h3, h4 { font-family: var(--font-heading); margin: 0; color: var(--text); }
 :where(a) { color: inherit; }
-
-/* Skip link: first focusable element on every page (nav spec 1.4) */
-.skip-link {
-  position: fixed;
-  inset-block-start: var(--space-3);
-  inset-inline-start: var(--space-3);
-  z-index: calc(var(--z-cookie) + 1);
-  padding: var(--space-3) var(--space-4);
-  min-block-size: var(--tap-target-min);
-  display: inline-flex;
-  align-items: center;
-  background: var(--bg-2);
-  color: var(--text);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-button);
-  transform: translateY(-200%);
-}
-.skip-link:focus-visible { transform: none; }
 
 .container {
   inline-size: 100%;
