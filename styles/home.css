@@ -197,3 +197,62 @@ html.motion-on .marquee-row.is-marquee { overflow: hidden; scroll-snap-type: non
 .cursor-light { position: absolute; inline-size: 520px; block-size: 520px; margin: -260px 0 0 -260px; inset-inline-start: 0; inset-block-start: 0; border-radius: 50%; background: radial-gradient(circle, rgba(255, 79, 0, 0.14) 0%, rgba(255, 79, 0, 0.05) 45%, transparent 70%); mix-blend-mode: screen; pointer-events: none; z-index: 1; opacity: 0; will-change: transform; }
 /* Word-rise spans (revert on complete) */
 .w-rise { display: inline-block; }
+
+/* ============ H2 · HERO "light ribbon" (HOME_HERO='ribbon'). Black stage, giant light headline, one flowing ribbon of brand light. ============ */
+.hero2 {
+  position: relative; isolation: isolate; overflow: hidden; background: #000;
+  min-block-size: min(100svh, 980px); display: flex; flex-direction: column;
+}
+.hero2-media { position: absolute; inset: 0; z-index: 0; }
+.hero2-canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; display: block; opacity: 0; transition: opacity 0.9s ease-out; }
+.hero2-media.is-gl .hero2-canvas { opacity: 1; }
+/* Tier 1 / before WebGL: a still ribbon painted with gradients (no blur filter), fades out when the shader draws. */
+.hero2-media::before {
+  content: ''; position: absolute; inset: 0; transition: opacity 0.9s ease-out;
+  background:
+    radial-gradient(46% 9% at 74% 47%, rgba(255, 214, 170, 0.55), rgba(255, 130, 50, 0.32) 45%, transparent 75%),
+    radial-gradient(62% 22% at 76% 48%, rgba(255, 79, 0, 0.30), rgba(255, 79, 0, 0.08) 60%, transparent 80%),
+    radial-gradient(40% 20% at 62% 74%, rgba(40, 90, 255, 0.16), transparent 75%);
+}
+.hero2-media.is-gl::before { opacity: 0; }
+.hero2::after { /* floor under the headline so text stays readable over any ribbon frame (R-M15) */
+  content: ''; position: absolute; inset: auto 0 0 0; block-size: 55%; z-index: 1; pointer-events: none;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.35) 55%, transparent);
+}
+.hero2-inner {
+  position: relative; z-index: 2; flex: 1; inline-size: 100%;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding-block: calc(var(--header-h) + 36px) 32px;
+}
+.hero2-pill {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; margin: 0;
+  padding: 9px 18px; border-radius: 999px; font-size: 15px; color: rgba(255, 255, 255, 0.86);
+  border: 1px solid transparent;
+  background: linear-gradient(#050505, #050505) padding-box, linear-gradient(90deg, #ff4f00, #3b6cff) border-box;
+}
+.hero2-dot { inline-size: 11px; block-size: 11px; border-radius: 50%; background: var(--orange); flex: none; }
+.hero2-main { max-inline-size: 960px; }
+.hero2 h1 {
+  font-size: clamp(46px, 8.2vw, 116px); line-height: 1.0; font-weight: 500; letter-spacing: -0.03em;
+  max-inline-size: 11ch; text-wrap: balance; margin: 0;
+}
+.hero2 .sub { font-size: clamp(16px, 1.5vw, 19px); margin-block: 22px 28px; max-inline-size: 52ch; color: rgba(255, 255, 255, 0.82); }
+.hero2-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.hero2-proof { display: flex; flex-direction: column; gap: 2px; margin: 0 0 0 10px; font-size: 14px; color: rgba(255, 255, 255, 0.72); line-height: 1.3; }
+.hero2-proof strong { color: #fff; font-weight: 600; font-size: 16px; }
+.hero2-strip {
+  position: relative; z-index: 2; inline-size: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding-block: 18px; border-block-start: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.72);
+}
+.hero2-strip ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+@media (max-width: 767px) {
+  .hero2 { min-block-size: 100svh; }
+  .hero2-actions .btn { flex: 1 1 100%; }
+  .hero2-proof { margin: 6px 0 0; flex-direction: row; gap: 8px; align-items: baseline; }
+  .hero2-strip { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .hero2-strip ul { flex-wrap: wrap; gap: 6px 18px; }
+  .hero2-media::before { background:
+    radial-gradient(70% 7% at 70% 36%, rgba(255, 214, 170, 0.5), rgba(255, 130, 50, 0.3) 45%, transparent 75%),
+    radial-gradient(90% 16% at 70% 38%, rgba(255, 79, 0, 0.28), transparent 80%); }
+}

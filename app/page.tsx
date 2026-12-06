@@ -1,4 +1,4 @@
-import { Hero } from '@/components/home/Hero';
+import { HomeHero } from '@/components/home/HomeHero';
 import { Showcase } from '@/components/home/Showcase';
 import { Team } from '@/components/home/Team';
 import { Culture, FinalCta, HomeFaq, Insights, Method, Ownership, Problems, StatsBand } from '@/components/home/Sections';
@@ -7,7 +7,7 @@ import { Culture, FinalCta, HomeFaq, Insights, Method, Ownership, Problems, Stat
 export default function Home() {
   return (
     <main id="main" className="main--flush">
-      <Hero />
+      <HomeHero />
       <Team />
       <Showcase />
       <StatsBand />

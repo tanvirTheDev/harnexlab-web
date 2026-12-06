@@ -1,5 +1,12 @@
 /** Home page copy (typed content, no CMS). Numbers come only from the PRD: 25 / 15 / 375+ / 35+. */
+/**
+ * Which hero the home page shows. 'ribbon' = black + flowing orange light ribbon (procedural WebGL, no video).
+ * 'glass' = the previous hero: stock video + liquid-glass Harnexlab logo (also saved as git tag hero-glass-v1).
+ */
+export const HOME_HERO: 'ribbon' | 'glass' = 'ribbon';
+
 export const hero = {
+  eyebrow: 'AI automation · Web · Mobile · Enterprise',
   title: 'Complex in. Simple out.',
   sub: "We turn your business's complex work into simple, controlled systems with AI and harness engineering.",
   primary: { label: 'Book a Harness Sprint', href: '/contact#book' },
