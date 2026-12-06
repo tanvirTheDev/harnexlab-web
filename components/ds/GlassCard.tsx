@@ -13,7 +13,7 @@ export function GlassCard({ href, title, children, cta, className }: { href?: st
     </>
   );
   return href ? (
-    <Link className={cx('glass-card', className)} href={href}>
+    <Link className={cx('glass-card', className)} href={href} prefetch={false}>
       {body}
     </Link>
   ) : (
@@ -26,7 +26,7 @@ export type MemberCardData = { slug: string; name: string; role: string; skills:
 /** Member card. Placeholder portraits are abstract, never stock faces posing as staff. */
 export function MemberCard({ member, className }: { member: MemberCardData; className?: string }) {
   return (
-    <Link className={cx('glass-card', 'card-member', className)} href={`/lab/${member.slug}`}>
+    <Link className={cx('glass-card', 'card-member', className)} href={`/lab/${member.slug}`} prefetch={false}>
       <div className="card-member__photo">
         {member.photo ?? '[Photo]'}
         {member.previewHint && <span className="preview-hint">{member.previewHint}</span>}
@@ -45,7 +45,7 @@ export type ProjectCardData = { slug: string; title: string; category: string; i
 /** Project card. Label uses a solid scrim, no blur (R-M14). Confidential keeps the result number unmasked. */
 export function ProjectCard({ project, className, labelShown }: { project: ProjectCardData; className?: string; labelShown?: boolean }) {
   return (
-    <Link className={cx('glass-card', 'card-project', project.confidential && 'card-project--confidential', labelShown && 'is-label-shown', className)} href={`/work/${project.slug}`}>
+    <Link className={cx('glass-card', 'card-project', project.confidential && 'card-project--confidential', labelShown && 'is-label-shown', className)} href={`/work/${project.slug}`} prefetch={false}>
       <div className="card-project__media">
         {project.media ?? '[Loop video / poster]'}
         <span className="card-project__label">{project.label ?? 'View case study'}</span>

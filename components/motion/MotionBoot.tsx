@@ -22,6 +22,11 @@ export function MotionBoot() {
       const gate = getCapabilityGate();
       if (gate.reduced) {
         root.classList.add('reduced-mode');
+        const b = document.querySelector<HTMLButtonElement>('[data-team-pause]');
+        if (b) {
+          b.setAttribute('aria-disabled', 'true');
+          b.textContent = 'Rows static';
+        }
         return;
       }
       try {
