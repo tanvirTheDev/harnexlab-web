@@ -1,0 +1,56 @@
+/* ============ H2 · HERO (ported from design/03-Visual-Design/screens/home.html, DS class names kept) ============ */
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-block-size: min(88vh, 860px);
+  display: flex;
+  align-items: center;
+  padding-block: calc(var(--header-h) + 48px) 72px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.hero-media { position: absolute; inset: 0; z-index: 0; }
+.hero-poster,
+.hero-video,
+.hero-canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+/* The canvas fades in over the poster once it is really drawing (opacity only, R-M12). Its first frame IS the poster,
+   so the swap is invisible. The <video> is a transparent 2×2 px feeder for the canvas texture: a visible playing
+   video would replace the poster as the LCP candidate (LCP must come from the HTML poster). */
+.hero-video { inset: auto auto 0 0; inline-size: 2px; block-size: 2px; opacity: 0; pointer-events: none; } /* 2×2: even if a browser counts video frames as LCP candidates it can never beat the poster */
+.hero-canvas { opacity: 0; transition: opacity 0.6s ease-out; }
+.hero-media.is-gl .hero-canvas { opacity: 1; }
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(80% 60% at 50% 18%, rgba(255, 79, 0, 0.16), transparent 70%),
+    linear-gradient(180deg, rgba(10, 10, 10, 0.62) 0%, rgba(10, 10, 10, 0.4) 38%, rgba(10, 10, 10, 0.82) 100%);
+} /* R-M15: .62/.40/.82 dark floor under nav + headline over ANY frame; brand overlay = the .16 radial */
+.hero-inner { position: relative; z-index: 2; max-inline-size: 1280px; margin-inline: auto; inline-size: 100%; padding-inline: var(--pad); }
+.hero h1 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1.05; font-weight: 700; max-inline-size: 14ch; }
+.hero .sub { font-size: clamp(16px, 1.6vw, 19px); margin-block: 18px 28px; max-inline-size: 56ch; color: var(--text); } /* R-M15 */
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-trust { margin-block-start: 28px; }
+
+/* Tier 1 (and the moment before WebGL is ready): CSS glow where the mark will sit. Zero WebGL, zero motion libs. */
+.hero::after {
+  content: ''; position: absolute; z-index: 1; pointer-events: none;
+  inset-inline-start: 74%; inset-block-start: 52%; inline-size: min(46vw, 560px); aspect-ratio: 1; translate: -50% -50%;
+  background: radial-gradient(closest-side, rgba(255, 79, 0, 0.22), rgba(255, 79, 0, 0.06) 55%, transparent 72%);
+  transition: opacity 0.6s ease-out;
+}
+.hero[data-gl='on']::after { opacity: 0; }
+
+@media (max-width: 1023px) {
+  .hero::after { inset-inline-start: 76%; inline-size: min(60vw, 460px); }
+}
+@media (max-width: 767px) {
+  /* Mobile: a reserved slot under the trust chips carries the mark, so text never sits on the glass and nothing shifts. */
+  .hero { min-block-size: auto; padding-block: calc(var(--header-h) + 40px) 300px; align-items: flex-start; }
+  .hero-actions .btn { flex: 1 1 100%; }
+  .hero-trust { border-radius: 20px; }
+  .hero-trust .trust-chip + .trust-chip::before { display: none; } /* N2: no dangling separators when chips wrap */
+  .hero::after { inset-inline-start: 50%; inset-block-start: auto; inset-block-end: 150px; translate: -50% 50%; inline-size: 320px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-video, .hero-canvas { display: none; }
+}

@@ -13,7 +13,7 @@ export function Button(props: AsLink | AsButton) {
   if ('href' in rest && rest.href !== undefined) {
     const { href, ...a } = rest as Omit<AsLink, keyof Common>;
     return (
-      <Link href={href} className={cls} {...a}>
+      <Link href={href} prefetch={false} className={cls} {...a}>
         {children}
       </Link>
     );

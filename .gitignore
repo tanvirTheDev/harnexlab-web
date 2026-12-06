@@ -8,3 +8,7 @@ test-results
 .lighthouseci
 .env*
 .DS_Store
+
+# raw stock sources (re-download via the URLs in public/media/CREDITS.md)
+.media-src/*.mp4
+.media-src/*.jpg
