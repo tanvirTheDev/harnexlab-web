@@ -310,7 +310,9 @@ html.menu-open .site-header--fixed { background: var(--bg-2); -webkit-backdrop-f
 .site-header--hidden { transform: translateY(-100%); }
 .site-header--hidden:focus-within { transform: none; transition: none; }
 .logo { display: inline-flex; align-items: center; gap: var(--space-2); text-decoration: none; color: var(--text); font-family: var(--font-heading); font-weight: 700; font-size: 20px; letter-spacing: var(--tracking-heading); }
-.logo__mark { inline-size: 28px; block-size: 28px; flex: none; fill: var(--orange); }
+.logo__mark { inline-size: 31px; block-size: 28px; flex: none; }
+.logo__a { fill: var(--orange); }
+.logo__b { fill: var(--text); }
 .logo__word { text-transform: none; }
 .site-header--compact .logo__word { display: none; }
 .logo:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 4px; }

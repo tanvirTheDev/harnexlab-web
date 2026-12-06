@@ -40,8 +40,26 @@
 }
 .hero[data-gl='on']::after { opacity: 0; }
 
+/* The real logo, static + CSS-animated, until (or instead of) the WebGL glass version. Transform/opacity only (R-M12). */
+.hero-mark {
+  position: absolute; z-index: 1; pointer-events: none;
+  inset-inline-start: 74%; inset-block-start: 52%; inline-size: min(40vw, 600px); aspect-ratio: 1600 / 1440; translate: -50% -50%;
+  transition: opacity 0.6s ease-out;
+}
+.hero[data-gl='on'] .hero-mark { opacity: 0; }
+.hero-mark .hm-a, .hero-mark .hm-b { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-mark .hm-a { animation: hm-in-a 1.1s cubic-bezier(0.16, 1, 0.3, 1) both, hm-float-a 7s ease-in-out 1.1s infinite; }
+  .hero-mark .hm-b { animation: hm-in-b 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both, hm-float-b 8s ease-in-out 1.2s infinite; }
+}
+@keyframes hm-in-a { from { opacity: 0; transform: translate(-14%, 10%); } to { opacity: 1; transform: none; } }
+@keyframes hm-in-b { from { opacity: 0; transform: translate(10%, -14%); } to { opacity: 1; transform: none; } }
+@keyframes hm-float-a { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(1.2%, -2.2%); } }
+@keyframes hm-float-b { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-1.6%, 2%); } }
+
 @media (max-width: 1023px) {
   .hero::after { inset-inline-start: 76%; inline-size: min(60vw, 460px); }
+  .hero-mark { inset-inline-start: 76%; inline-size: min(38vw, 340px); }
 }
 @media (max-width: 767px) {
   /* Mobile: a reserved slot under the trust chips carries the mark, so text never sits on the glass and nothing shifts. */
@@ -50,6 +68,7 @@
   .hero-trust { border-radius: 20px; }
   .hero-trust .trust-chip + .trust-chip::before { display: none; } /* N2: no dangling separators when chips wrap */
   .hero::after { inset-inline-start: 50%; inset-block-start: auto; inset-block-end: 150px; translate: -50% 50%; inline-size: 320px; }
+  .hero-mark { inset-inline-start: 50%; inset-block-start: auto; inset-block-end: 150px; translate: -50% 50%; inline-size: 230px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-video, .hero-canvas { display: none; }

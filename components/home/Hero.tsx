@@ -2,6 +2,7 @@ import { Button, TrustBar, TrustChip } from '@/components/ds';
 import { hero } from '@/content/home';
 import { media } from '@/content/media';
 import { HeroController } from './HeroController';
+import { HeroMark } from './HeroMark';
 
 /**
  * H2 hero. Server-rendered: the poster <img> is the LCP element, all text is real HTML.
@@ -30,6 +31,7 @@ export function Hero() {
         <canvas className="hero-canvas" />
       </div>
       <div className="hero-overlay" aria-hidden="true" />
+      <HeroMark />
       <div className="hero-inner container">
         <h1 id="h2-title">{hero.title}</h1>
         <p className="sub">{hero.sub}</p>

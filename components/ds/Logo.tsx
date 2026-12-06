@@ -1,11 +1,12 @@
 import Link from 'next/link';
+import { MARK_BLACK_PATH, MARK_BOX, MARK_ORANGE_PATH } from '@/lib/brand/mark';
 
-/** Two-triangle "h" mark, inline SVG stand-in until the brand asset arrives. Wordmark lowercase (R-m17). */
+/** The Harnexlab mark: orange wedge + inverted triangle (white on the dark UI, black on light). Wordmark lowercase (R-m17). */
 export function LogoMark() {
   return (
-    <svg className="logo__mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
-      <polygon points="3,26 3,2 14,26" />
-      <polygon points="12,26 18.5,12 25,26" />
+    <svg className="logo__mark" viewBox={`${MARK_BOX.x} ${MARK_BOX.y} ${MARK_BOX.w} ${MARK_BOX.h}`} aria-hidden="true" focusable="false">
+      <path className="logo__a" d={MARK_ORANGE_PATH} />
+      <path className="logo__b" d={MARK_BLACK_PATH} />
     </svg>
   );
 }
