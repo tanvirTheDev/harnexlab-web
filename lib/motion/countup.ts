@@ -4,6 +4,7 @@ import { register } from './registry';
 /** M5. Count-up. The SSR string is always the final state; placeholders like "[__]" are skipped. */
 export function countUps({ gsap, ScrollTrigger }: Ctx): void {
   $$('.num[data-final]').forEach((el) => {
+    if (el.dataset.pfx) return; // claimed by the particle stats (wow 4) on the decorative tier
     const final = parseFloat(el.dataset.final ?? '');
     if (!Number.isFinite(final)) return;
     const original = el.textContent ?? '';

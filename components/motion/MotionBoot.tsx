@@ -1,14 +1,35 @@
 'use client';
 
-import { useEffect } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { useEffect, useRef } from 'react';
 import { getCapabilityGate } from '@/lib/motion/gate';
-import { killAllMotion } from '@/lib/motion/registry';
+import { killAllMotion, teardownMotion } from '@/lib/motion/registry';
 
 /**
  * Renders nothing. After load and font readiness it decides which motion the
  * visitor gets. Reduced motion loads ZERO animation libraries.
  */
 export function MotionBoot() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const routerRef = useRef(router);
+  useEffect(() => {
+    routerRef.current = router;
+  }, [router]);
+  const booted = useRef<null | (() => void)>(null);
+  const firstPath = useRef(pathname);
+
+  // Client-side route change: motion modules bind to the DOM once, so tear down and boot again for the new page.
+  useEffect(() => {
+    if (pathname === firstPath.current) return;
+    firstPath.current = pathname;
+    const reboot = booted.current;
+    if (!reboot) return;
+    teardownMotion();
+    const id = requestAnimationFrame(() => requestAnimationFrame(reboot));
+    return () => cancelAnimationFrame(id);
+  }, [pathname]);
+
   useEffect(() => {
     const root = document.documentElement;
     root.classList.add('js');
@@ -33,7 +54,16 @@ export function MotionBoot() {
         await document.fonts.ready;
         if (cancelled) return;
         const { default: boot } = await import('@/lib/motion/boot');
-        if (!cancelled) boot(gate);
+        if (cancelled) return;
+        const opts = { navigate: (href: string) => routerRef.current.push(href) };
+        boot(gate, opts);
+        booted.current = () => {
+          try {
+            boot(getCapabilityGate(), opts);
+          } catch {
+            killAllMotion();
+          }
+        };
       } catch {
         killAllMotion(); // fail to static, never broken
       }

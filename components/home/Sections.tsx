@@ -2,7 +2,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FaqAccordion, GlassCard, StatsStrip } from '@/components/ds';
 import { culture, faq, finalCta, insights, method, ownership, solve, stats } from '@/content/home';
-import { media } from '@/content/media';
+import { labCopy } from '@/content/lab';
+import { labMedia, media } from '@/content/media';
+import { Film } from '@/components/lab/parts';
 import { site } from '@/content/site';
 import { Button } from '@/components/ds';
 
@@ -75,6 +77,9 @@ export function Ownership() {
 }
 
 /** H9. Bracketed placeholders until real office photos and the day video exist. */
+/** Which Lab culture photos the home masonry shows (first one is the tall 4:5 tile). */
+const CULTURE_PICKS = [6, 1, 4, 2, 0] as const;
+
 export function Culture() {
   return (
     <section id="h9-culture" className="home-sec" aria-labelledby="h9-title">
@@ -83,16 +88,20 @@ export function Culture() {
         <h2 id="h9-title">{culture.title}</h2>
         <div className="culture">
           <div className="masonry" id="h9-masonry">
-            {culture.photos.map((p, i) => (
-              <div key={i} className={i === 0 ? 'media tall' : 'media'} role="img" aria-label={p}>
-                {p}
-              </div>
-            ))}
+            {CULTURE_PICKS.map((n, i) => {
+              const ph = labMedia.culture[n];
+              if (!ph) return null;
+              return (
+                <figure key={ph.src} className={i === 0 ? 'culture-ph tall' : 'culture-ph'}>
+                  <Image src={ph.src} alt={ph.alt} fill sizes="(max-width: 599px) 50vw, (max-width: 899px) 33vw, 260px" />
+                  {/* Hover caption repeats the alt text, so screen readers skip it. */}
+                  <figcaption aria-hidden="true">{ph.alt}</figcaption>
+                </figure>
+              );
+            })}
           </div>
-          <div>
-            <div className="media day-video" role="img" aria-label="A day at Harnexlab video poster">
-              {culture.videoLabel}
-            </div>
+          <div className="culture-film">
+            <Film id="h9" poster={labMedia.dayFilm.poster.src} src={labMedia.dayFilm.sources[0]?.src} posterAlt="" label={labCopy.day.label} title={labCopy.day.title} transcript={labCopy.day.transcript} />
             <p className="note">{culture.caption}</p>
           </div>
         </div>

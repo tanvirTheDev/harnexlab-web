@@ -3,7 +3,7 @@
  * Which hero the home page shows. 'ribbon' = black + flowing orange light ribbon (procedural WebGL, no video).
  * 'glass' = the previous hero: stock video + liquid-glass Harnexlab logo (also saved as git tag hero-glass-v1).
  */
-export const HOME_HERO: 'ribbon' | 'glass' = 'ribbon';
+export const HOME_HERO: 'ribbon' | 'glass' = 'glass';
 
 export const hero = {
   eyebrow: 'AI automation · Web · Mobile · Enterprise',
@@ -15,6 +15,34 @@ export const hero = {
   trustLabel: 'Trust facts',
 } as const;
 
+export const PLACEHOLDER_TEAM: readonly { name: string; role: string; skills: readonly string[] }[] = [
+    { name: 'Dimas Prakoso', role: 'AI Engineer', skills: ['LLM agents', 'Python', 'RAG'] },
+    { name: 'Mei Zhao', role: 'Head of Design', skills: ['Product', 'Systems', 'Figma'] },
+    { name: 'Marcus Oyelaran', role: 'Eng. Director', skills: ['Platform', 'Cloud', 'Kubernetes'] },
+    { name: 'Katarina Novak', role: 'Delivery Lead', skills: ['Agile', 'Automation', 'Planning'] },
+    { name: 'Elena Rossi', role: 'Solutions Architect', skills: ['Architecture', 'APIs', 'Integrations'] },
+    { name: 'Sofia Marlow', role: 'UX Lead', skills: ['Research', 'Prototyping', 'Accessibility'] },
+    { name: 'Kwame Mensah', role: 'Full-Stack Engineer', skills: ['TypeScript', 'Node', 'React'] },
+    { name: 'Arjun Mehta', role: 'Mobile Lead', skills: ['React Native', 'iOS', 'Android'] },
+    { name: 'Hannah Weiss', role: 'Data Engineer', skills: ['SQL', 'Pipelines', 'dbt'] },
+    { name: 'Lucía Ferrer', role: 'Frontend Engineer', skills: ['Next.js', 'Motion', 'A11y'] },
+    { name: 'Mateo Vargas', role: 'Automation Engineer', skills: ['n8n', 'Workflows', 'Zapier'] },
+    { name: 'Irina Volkova', role: 'Security Engineer', skills: ['AppSec', 'Cloud', 'Compliance'] },
+    { name: 'Camila Ortega', role: 'Product Manager', skills: ['Discovery', 'Roadmaps', 'Analytics'] },
+    { name: 'Danielle Brooks', role: 'Enterprise Lead', skills: ['ERP', 'Governance', 'Change'] },
+    { name: 'Freya Lindqvist', role: 'ML Engineer', skills: ['MLOps', 'Evaluation', 'Python'] },
+    { name: 'Diego Salazar', role: 'Backend Engineer', skills: ['Go', 'Postgres', 'Queues'] },
+    { name: 'Kenji Watanabe', role: 'DevOps Lead', skills: ['CI/CD', 'Terraform', 'AWS'] },
+    { name: 'Luca Bianchi', role: 'Strategy Lead', skills: ['Discovery', 'Consulting', 'ROI'] },
+    { name: 'Ana Beltrán', role: 'QA Lead', skills: ['Test automation', 'Playwright', 'Quality'] },
+    { name: 'Rahul Iyer', role: 'Integration Architect', skills: ['SAP', 'APIs', 'ETL'] },
+    { name: 'Zoe Hartley', role: 'Brand Designer', skills: ['Branding', 'Motion', 'Illustration'] },
+    { name: 'Tomás Keller', role: 'Reliability Engineer', skills: ['Observability', 'Linux', 'Incidents'] },
+    { name: 'Naomi Okafor', role: 'Delivery Director', skills: ['Operations', 'Risk', 'Planning'] },
+    { name: 'Yara Haddad', role: 'Content Designer', skills: ['UX writing', 'Docs', 'Strategy'] },
+    { name: 'Isabel Moreau', role: 'Client Partner', skills: ['Scoping', 'Success', 'Discovery'] },
+];
+
 /* ---------- H3 · Team (25 placeholder members; real photos + consented videos required pre-publish) ---------- */
 export const team = {
   eyebrow: 'The people who do the work',
@@ -22,12 +50,12 @@ export const team = {
   title: '25 people. 15 years each.',
   moreLabel: 'Meet the Lab',
   moreHref: '/lab',
-  // 25 placeholders split across two rows. Bracketed on purpose: never stock people posing as staff.
-  members: Array.from({ length: 25 }, (_, i) => ({
+  // 25 placeholder members split across two rows. Names/roles are INVENTED; photos come from content/media.ts (TEAM_PHOTOS).
+  members: PLACEHOLDER_TEAM.map((m, i) => ({
     slug: `member-${String(i + 1).padStart(2, '0')}`,
-    name: '[Member name]',
-    role: i === 0 ? '[Role] · [15] yrs' : '[Role] · [__] yrs',
-    skills: ['[Skill]', '[Skill]', '[Skill]'] as const,
+    name: m.name,
+    role: `${m.role} · 15 yrs`,
+    skills: m.skills,
   })),
   rowSplit: 13,
 };

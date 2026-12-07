@@ -58,7 +58,24 @@ export function videoOrchestrator(): void {
     }
   };
   document.addEventListener('visibilitychange', onVis);
+  // Stacking deck (H4): a panel covered by the next one stops playing even though it is still "on screen".
+  const onCover = (e: Event) => {
+    const { video, covered } = (e as CustomEvent<{ video: HTMLVideoElement; covered: boolean }>).detail;
+    if (covered) {
+      want.delete(video);
+      if (playing.has(video)) {
+        video.pause();
+        playing.delete(video);
+      }
+      promote();
+    } else if ((ratio.get(video) ?? 0) >= 0.25) {
+      want.add(video);
+      play(video);
+    }
+  };
+  window.addEventListener('hl:video-covered', onCover);
   register(() => {
+    window.removeEventListener('hl:video-covered', onCover);
     io.disconnect();
     mo.disconnect();
     document.removeEventListener('visibilitychange', onVis);

@@ -14,8 +14,8 @@ export function HeroMark() {
           <stop offset="1" stopColor="#C23A00" />
         </linearGradient>
         <linearGradient id="hm-b" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#F4F6FF" />
-          <stop offset="1" stopColor="#9AA3C2" />
+          <stop offset="0" stopColor="#FFF3E8" />
+          <stop offset="1" stopColor="#B8A99C" />
         </linearGradient>
       </defs>
       <path className="hm-a" d={MARK_ORANGE_PATH} fill="url(#hm-a)" />

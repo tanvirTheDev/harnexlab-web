@@ -8,10 +8,13 @@ export function cardStagger({ gsap, ScrollTrigger, gate }: Ctx): void {
     const t = gsap.from(cards, { y: 24, opacity: 0, duration: 0.7, ease: 'power2.out', delay, stagger: { each, from: 'start' }, scrollTrigger: { trigger, start: 'top 85%', once: true } });
     register(() => t.kill());
   };
-  const bento = $('#h4-bento');
-  if (bento) arm(bento, $$('.card-project', bento));
   const problems = $('#h6-solve .problems');
   if (problems) arm(problems, $$('.glass-card', problems));
+  // Case study C5 / C9 / C11 have their own entrances in case-wow.ts
+  for (const [sel, item] of [['#l2-members .lab-grid', '.card-member'], ['#l5-values .values', '.value'], ['#p5-projects .p5-grid', '.card-project']] as const) {
+    const box = $(sel);
+    if (box) arm(box, $$(item, box));
+  }
   const posts = $('#h12-insights .posts');
   if (posts) arm(posts, $$('.post', posts));
   // Static rows (coarse pointer): each row animates on its own, row 2 offset by 0.1s. Desktop marquee owns H3.

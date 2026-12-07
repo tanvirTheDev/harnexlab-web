@@ -87,7 +87,7 @@ export function VideoModal({ triggerLabel, title, subtitle, src, poster, caption
           <button type="button" className="btn-pause" onClick={togglePause} disabled={!src} aria-pressed={src ? !playing : undefined}>
             {playing ? '❚❚ Pause' : '▶ Play'}
           </button>
-          <span>CC on · volume is user-controlled</span>
+          <span>{captionsSrc ? 'CC on · volume is user-controlled' : 'Volume is user-controlled'}</span>
         </div>
         <div className="modal__transcript">
           <strong>Transcript</strong>

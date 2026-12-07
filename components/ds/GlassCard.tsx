@@ -21,7 +21,7 @@ export function GlassCard({ href, title, children, cta, className }: { href?: st
   );
 }
 
-export type MemberCardData = { slug: string; name: string; role: string; skills: readonly string[]; photo?: ReactNode; previewHint?: string };
+export type MemberCardData = { slug: string; name: string; role: string; skills: readonly string[]; photo?: ReactNode; previewHint?: string; extra?: ReactNode };
 
 /** Member card. Placeholder portraits are abstract, never stock faces posing as staff. */
 export function MemberCard({ member, className }: { member: MemberCardData; className?: string }) {
@@ -34,6 +34,7 @@ export function MemberCard({ member, className }: { member: MemberCardData; clas
       <div className="card-member__body">
         <div className="card-member__name">{member.name}</div>
         <div className="card-member__role">{member.role}</div>
+        {member.extra}
         <SkillTags tags={member.skills} />
       </div>
     </Link>

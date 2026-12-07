@@ -49,7 +49,7 @@ export function Hero() {
           ))}
         </TrustBar>
       </div>
-      <HeroController />
+      <HeroController sources={media.heroLoop.sources} />
     </section>
   );
 }

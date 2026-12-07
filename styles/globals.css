@@ -2,6 +2,9 @@
 @import './tokens.css';
 @import './components.css';
 @import './home.css';
+@import './case.css';
+@import './lab.css';
+@import './theme.css'; /* palette from the harnexlab.com reference; remove to restore the dark theme */
 
 /* Map DS tokens into Tailwind v4 by reference. Never hard-code values here. */
 @theme inline {
@@ -109,3 +112,16 @@ html.reduced-mode :root, html.reduced-mode {
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
+
+/* ============ Wow 2 · card → case study morph (View Transitions, see components/motion/CardMorph.tsx) ============
+   The header keeps its own layer so it does not cross-fade; the card media grows into the C1 hero. */
+.site-header--fixed { view-transition-name: site-header; }
+::view-transition-group(case-hero) { animation-duration: 0.62s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); border-radius: 24px; overflow: hidden; }
+::view-transition-old(case-hero), ::view-transition-new(case-hero) { block-size: 100%; inline-size: 100%; object-fit: cover; overflow: clip; }
+::view-transition-old(case-hero) { animation-duration: 0.3s; }
+::view-transition-new(case-hero) { animation-duration: 0.5s; }
+::view-transition-old(root) { animation: 0.28s cubic-bezier(0.4, 0, 1, 1) both vt-out; }
+::view-transition-new(root) { animation: 0.42s 0.12s cubic-bezier(0.16, 1, 0.3, 1) both vt-in; }
+@keyframes vt-out { to { opacity: 0; transform: scale(0.985); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

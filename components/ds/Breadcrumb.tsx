@@ -35,6 +35,11 @@ export function Breadcrumb({ items, mobile = true, className, label = 'Breadcrum
             </details>
           </li>
         )}
+        {middle.map((c) => (
+          <li key={c.label} className="crumb-wide">
+            {renderItem(c, false)}
+          </li>
+        ))}
         {rest.map((c, i) => (
           <li key={c.label}>{renderItem(c, i === rest.length - 1)}</li>
         ))}

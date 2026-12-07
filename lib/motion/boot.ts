@@ -2,13 +2,23 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
+import { caseStudy } from './case';
+import { caseWow } from './case-wow';
 import { cardStagger } from './cards';
 import { countUps } from './countup';
+import { cardMorph } from './morph';
+import { ctaLight } from './ctalight';
 import { decorative } from './decor';
+import { footerWow } from './footer';
+import { galleryReel } from './gallery';
 import type { CapabilityGate } from './gate';
 import { marquee } from './marquee';
+import { particleStats } from './particles';
 import { desktopScroll } from './pin';
 import { register } from './registry';
+import { stackDeck } from './stack';
+import { teamHover } from './team-hover';
+import { teamWall } from './wall';
 import { videoOrchestrator } from './video';
 import { wordsRise } from './words';
 
@@ -17,7 +27,7 @@ import { wordsRise } from './words';
  * Order (timeline doc): Lenis → words (M2) → cards (M3/M12) → pins + zoom (M4/M6) → count-up (M5) → marquee (M7)
  * → decorative (M8/M11) → refresh. Any failure kills motion and leaves the static page.
  */
-export default function boot(gate: CapabilityGate): void {
+export default function boot(gate: CapabilityGate, opts: { navigate?: (href: string) => void } = {}): void {
   gsap.registerPlugin(ScrollTrigger, SplitText);
   let lenis: Lenis | undefined;
   if (gate.lenis) {
@@ -52,8 +62,18 @@ export default function boot(gate: CapabilityGate): void {
   wordsRise(ctx);
   cardStagger(ctx);
   desktopScroll(ctx);
+  stackDeck(ctx);
+  caseStudy(ctx);
+  galleryReel(ctx); // wow 7
+  caseWow(ctx); // wow 8: C9 readout, C10 assembly, C11 deal
+  particleStats(ctx); // wow 4: must claim its numbers before count-up
   countUps(ctx);
   marquee(ctx);
+  teamWall(ctx); // wow 1: after the marquee has built its tracks
+  teamHover(ctx);
+  ctaLight(ctx); // wow 5
+  cardMorph(opts.navigate); // wow 2
+  footerWow(ctx); // wow 6
   decorative(ctx);
   ScrollTrigger.refresh();
   register(() => {

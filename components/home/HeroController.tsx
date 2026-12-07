@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
-import { media, type VideoAsset } from '@/content/media';
+import { useEffect, useRef } from 'react';
+import type { VideoAsset } from '@/content/media';
 import { probeTier } from '@/lib/gl/tier';
 
 type HeroState = { tier: number; reason: string; renderer?: string; fps?: number; dpr?: number; particles?: number; downgraded?: boolean };
@@ -15,7 +15,9 @@ declare global {
  * Renders nothing. After window load + idle it picks a tier. Tier 1 stops here (poster + CSS glow,
  * nothing downloaded). Tiers 2/3 attach the video, then lazy-load the WebGL chunk (outside the first-load budget).
  */
-export function HeroController() {
+/** `sources` come from the server (Hero) so the media manifest never ships to the browser. */
+export function HeroController({ sources: heroSources }: { sources: VideoAsset['sources'] }) {
+  const sourcesRef = useRef(heroSources); // server prop, fixed for the page's life
   useEffect(() => {
     const section = document.querySelector<HTMLElement>('[data-hero]');
     const mediaEl = section?.querySelector<HTMLElement>('[data-hero-media]');
@@ -41,7 +43,7 @@ export function HeroController() {
     };
 
     const attachVideo = () => {
-      const sources: VideoAsset['sources'] = media.heroLoop.sources;
+      const sources: VideoAsset['sources'] = sourcesRef.current;
       for (const s of sources) {
         if (s.media && !matchMedia(s.media).matches) continue;
         if (video.canPlayType(s.type) === '') continue;

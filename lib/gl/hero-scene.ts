@@ -140,10 +140,10 @@ void main(){
   vec3 orange = vec3(1., .31, 0.);
   // orange wedge: warm glass, still refracting the video; black triangle: smoked glass with a bright edge
   vec3 colA = col * vec3(.95, .50, .30) * .85 + orange * (.30 + .22 * t) + vec3(.03, .01, 0.);
-  vec3 colB = col * .30 + vec3(.012, .014, .022);
+  vec3 colB = col * .30 + vec3(.012, .011, .010);
   col = mix(colA, colB, isB);
   float rimK = rimK0;
-  col += rimK * mix(mix(vec3(.95), orange, .45), vec3(.92, .95, 1.), isB) * mix(.60, .85, isB);
+  col += rimK * mix(mix(vec3(.95), orange, .45), vec3(1., .93, .86), isB) * mix(.60, .85, isB);
   float sweep = smoothstep(.0, .5, 1. - abs(fract((p.x + p.y * .6) / (S * 1.6) - uTime * .07) - .5) * 2.);
   col += sweep * pow(1. - t, 1.5) * mix(.14, .08, isB);
   float spec = pow(max(dot(g, normalize(vec2(-.55, -.85))), 0.), 5.) * pow(1. - t, 1.2);
@@ -152,7 +152,7 @@ void main(){
 
   // two-tier glow (R-M4): soft accent glow hugging the mark, never under text because the mark sits clear of it
   float glow = exp(-max(d, 0.) / (S * .07)) * (1. - inside) * uGlass;
-  outc += mix(orange, vec3(.75, .82, 1.), isB * .8) * glow * mix(.34, .18, isB);
+  outc += mix(orange, vec3(1., .72, .50), isB * .8) * glow * mix(.34, .18, isB);
 
   // cursor lens rim
   if (uFull > .5 && lens > 0.) {
@@ -210,7 +210,7 @@ void main(){
   float r = length(c);
   if (r > .5) discard;
   float soft = 1. - smoothstep(.15, .5, r);
-  vec3 col = mix(mix(vec3(1., .31, 0.), vec3(1., .86, .72), vMix * .8), mix(vec3(.55, .62, .85), vec3(.92, .95, 1.), vMix), vShape);
+  vec3 col = mix(mix(vec3(1., .31, 0.), vec3(1., .86, .72), vMix * .8), mix(vec3(.80, .74, .70), vec3(1., .94, .88), vMix), vShape);
   gl_FragColor = vec4(col, soft * vA);
 }
 `;

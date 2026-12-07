@@ -1,8 +1,10 @@
+import Image from 'next/image';
 import { MemberCard } from '@/components/ds';
 import { team } from '@/content/home';
+import { TEAM_PHOTOS, teamPhotos } from '@/content/media';
 import { MARK_BLACK_PATH, MARK_BOX, MARK_ORANGE_PATH } from '@/lib/brand/mark';
 
-/** Photo slot until real, consented photos exist: brand-tinted panel with the faint mark and a bracketed label. Never a stock face. */
+/** Photo slot used when TEAM_PHOTOS is 'none': brand-tinted panel with the faint mark and a bracketed label. */
 function PhotoSlot() {
   return (
     <span className="ph">
@@ -18,7 +20,8 @@ function PhotoSlot() {
 /**
  * H3. Base = two static swipeable rows (scroll-snap): the JS-off, touch and reduced-motion state.
  * Desktop + motion-on: the motion layer turns them into opposite-direction drifting marquees.
- * Every card is a real link to its profile (JS-off path). Placeholders are bracketed: no stock faces as staff.
+ * Every card is a real link to its profile (JS-off path). TEAM_PHOTOS='stock' shows placeholder stock portraits with invented names
+ * (launch blocker, see CREDITS.md); 'none' falls back to bracketed slots.
  */
 export function Team() {
   const rows = [team.members.slice(0, team.rowSplit), team.members.slice(team.rowSplit)];
@@ -41,9 +44,23 @@ export function Team() {
         </div>
         {rows.map((row, i) => (
           <div key={i} className="marquee-row" id={`h3-row-${i + 1}`} role="group" aria-label={`Team row ${i + 1}`} data-marquee-row={i + 1}>
-            {row.map((m) => (
-              <MemberCard key={m.slug} member={{ ...m, photo: <PhotoSlot /> }} />
-            ))}
+            {row.map((m) => {
+              const img = TEAM_PHOTOS === 'stock' ? teamPhotos[m.slug] : undefined;
+              const member = img
+                ? { ...m, photo: (
+                      <>
+                        <Image className="card-member__img" src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(max-width: 599px) 168px, 200px" />
+                        <span className="cm-mono" aria-hidden="true" />
+                        <span className="cm-spot" aria-hidden="true" />
+                        <span className="cm-cta" aria-hidden="true">
+                          View profile <span className="cm-cta__arrow">↗</span>
+                        </span>
+                      </>
+                    ),
+                  }
+                : { ...m, name: '[Member name]', role: '[Role] · [15] yrs', skills: ['[Skill]', '[Skill]', '[Skill]'] as const, photo: <PhotoSlot /> };
+              return <MemberCard key={m.slug} member={member} />;
+            })}
           </div>
         ))}
         <p className="team-more">

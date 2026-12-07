@@ -45,7 +45,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      <body>
+      {/* Browser extensions (e.g. ColorZilla's cz-shortcut-listen, Grammarly) add attributes to <body> before React
+          hydrates. This only ignores <body>'s own attributes; mismatches deeper in the tree are still reported. */}
+      <body suppressHydrationWarning>
         <SkipLink />
         <HeaderShell />
         {children}

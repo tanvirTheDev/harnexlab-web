@@ -12,3 +12,10 @@ test-results
 # raw stock sources (re-download via the URLs in public/media/CREDITS.md)
 .media-src/*.mp4
 .media-src/*.jpg
+.next-dev.log
+.media-src/pv/
+.media-src/lab/
+.media-src/**/*.mp4
+.media-src/**/*.jpg
+# one-off debug screenshots in the project root
+/*.png

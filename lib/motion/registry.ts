@@ -6,6 +6,19 @@ export function register(fn: Teardown): void {
   teardowns.add(fn);
 }
 
+/** Tear everything down but leave the page eligible for motion (used between client-side route changes). */
+export function teardownMotion(): void {
+  document.documentElement.classList.remove('motion-on');
+  teardowns.forEach((fn) => {
+    try {
+      fn();
+    } catch {
+      /* teardown must never throw */
+    }
+  });
+  teardowns.clear();
+}
+
 export function killAllMotion(): void {
   const root = document.documentElement;
   root.classList.remove('motion-on');

@@ -2,16 +2,17 @@ import { FooterAccordion } from './FooterAccordion';
 import Link from 'next/link';
 import { companyLinks, site } from '@/content/site';
 import { industries, visibleCategories } from '@/content/taxonomy';
-import { Logo } from './Logo';
+import { LogoMark } from './Logo';
 import { Badge } from './Badge';
 
 type BadgeData = { label: string; href: string };
 
-/** Footer = canonical NAP surface. Only visible taxonomy renders. Mobile columns collapse via native <details>. */
+/** Footer = canonical NAP surface. Only visible taxonomy renders. Mobile columns collapse via native <details>.
+ *  Their `open` is changed on purpose before hydration (≤600px script below), hence suppressHydrationWarning on them only. */
 export function SiteFooter({ badges = [], labelSuffix = '' }: { badges?: BadgeData[]; labelSuffix?: string }) {
   const col = (title: string, links: { label: string; href: string }[]) => (
     <nav className="footer-col" aria-label={title + labelSuffix}>
-      <details open>
+      <details open suppressHydrationWarning>
         <summary>{title}</summary>
         <ul>
           {links.map((l) => (
@@ -25,11 +26,25 @@ export function SiteFooter({ badges = [], labelSuffix = '' }: { badges?: BadgeDa
   );
   return (
     <footer className="site-footer">
+      <span className="foot-line" aria-hidden="true" />
       <FooterAccordion />
       <div className="footer-inner">
         <div className="footer-top">
           <div className="footer-id">
-            <Logo />
+            <Link className="footer-id__mark" href="/" aria-label="harnexlab — home">
+              <LogoMark />
+            </Link>
+            <p className="footer-tagline">
+              {site.tagline.split('. ').map((s, i, a) => (
+                <span key={s}>
+                  {i < a.length - 1 ? `${s}.` : s}
+                  {i < a.length - 1 && <br />}
+                </span>
+              ))}
+            </p>
+            <a className="footer-mail" href={`mailto:${site.email}`}>
+              <span>{site.email}</span> <span aria-hidden="true">↗</span>
+            </a>
             <p>{site.description}</p>
             {site.deckHref && (
               <a className="deck-btn" href={site.deckHref} download>
@@ -42,7 +57,7 @@ export function SiteFooter({ badges = [], labelSuffix = '' }: { badges?: BadgeDa
           {col('Industries', industries.map((i) => ({ label: i.name, href: `/industries/${i.slug}` })))}
           {col('Company', [...companyLinks])}
           <div className="footer-col footer-contact">
-            <details open>
+            <details open suppressHydrationWarning>
               <summary>Contact</summary>
               <address>
                 {site.address.map((l) => (
@@ -72,14 +87,33 @@ export function SiteFooter({ badges = [], labelSuffix = '' }: { badges?: BadgeDa
             ))}
           </div>
         )}
+      </div>
+      {/* Giant wordmark (decorative: the real name is in the logo link above). Letters rise in on scroll; on desktop they lift under the pointer. */}
+      <div className="footer-mark-wrap" aria-hidden="true">
+        <div className="footer-mark" data-footer-mark>
+          {'harnexlab'.split('').map((ch, i) => (
+            <span className="fm-l" key={i}>
+              <span className="fm-w">
+                <span className="fm-g">{ch}</span>
+                <span className="fm-o">{ch}</span>
+              </span>
+            </span>
+          ))}
+          <span className="fm-dot" />
+        </div>
+      </div>
+      <div className="footer-inner">
         <div className="footer-legal">
           <span>© 2026 {site.name}</span>
-          <span style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+          <span className="footer-legal__links">
             <Link prefetch={false} href="/privacy-policy">Privacy Policy</Link>
             <a href="#cookie-preferences" data-cookie-preferences>
               Cookie preferences
             </a>
           </span>
+          <a className="back-top" href="#" data-back-top>
+            Back to top <span aria-hidden="true">↑</span>
+          </a>
         </div>
       </div>
       {/* Collapse accordions before first paint on narrow screens (prevents CLS); FooterAccordion keeps it in sync on resize. */}

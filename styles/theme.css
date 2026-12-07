@@ -1,0 +1,116 @@
+/* ============================================================
+   Theme layer · 2026-12-07 · palette taken from the harnexlab.com reference build
+   (Desktop/Harnexlab2/harnexlab.com/frontend): light canvas, green-black ink,
+   near-black bands for media-heavy sections, orange #FF4F00 for CTAs.
+   Loaded LAST. Deleting this file + its @import restores the original dark theme.
+   Only custom properties and colour/background rules live here; no layout.
+   ============================================================ */
+
+/* ---------- Light (default) ---------- */
+:root {
+  --bg: #F8F8F4;                        /* reference canvas */
+  --bg-2: #EEEFEA;                      /* reference hero / alt tint */
+  --bg-band: #DCE0E1;                   /* reference contact band */
+  --text: #0C1010;                      /* 17.98:1 on --bg */
+  --text-muted: #5B665D;                /* sage grey · 5.63:1 on --bg, 4.51:1 on --bg-band */
+  --orange-ink: #B33800;                /* orange for SMALL text on light · ≥4.5:1 on every light tint (#FF4F00 is 3.1:1) */
+  --orange-large: #D04000;              /* orange for LARGE text on light · ≥3.58:1 on every light tint incl. the grey band */
+  --glass: rgba(12, 16, 16, 0.035);
+  --glass-border: rgba(25, 35, 27, 0.14);
+  --glass-opaque-fallback: #F0F1EC;
+  --glass-opaque-fallback-2: #E6E8E3;
+  --cta-text: #130A06;                  /* 5.93:1 on orange */
+  --on-orange: #130A06;
+  --focus-ring: var(--text);
+  --focus-ring-on-orange: #130A06;
+  --error: #C2261A;
+  --success: #1F7A47;
+  --orange-glow: rgba(255, 79, 0, 0.28);
+  --glow-orange-section: rgba(255, 79, 0, 0.07);
+  --glow-purple-section: rgba(88, 106, 66, 0.08); /* reference uses sage, not purple */
+  --shadow-neon: 0 1px 2px rgba(23, 24, 28, 0.18), 0 10px 24px -10px rgba(255, 79, 0, 0.55);
+  --shadow-neon-hover: 0 1px 2px rgba(23, 24, 28, 0.18), 0 14px 32px -10px rgba(255, 79, 0, 0.7);
+  --shadow-card: 0 18px 40px -18px rgba(23, 24, 28, 0.28);
+  --shadow-header: 0 4px 7.5px rgba(0, 0, 0, 0.03), 0 1px 1.5px rgba(0, 0, 0, 0.03);
+  --border-hover: rgba(25, 35, 27, 0.3);
+  --glass-hover: rgba(12, 16, 16, 0.06);
+  --orange-tint: rgba(255, 79, 0, 0.07);
+  --scrim: rgba(12, 16, 16, 0.6);
+  --input-fill: #FFFFFF;
+  color-scheme: light;
+}
+
+/* ---------- Dark bands (reference: work, how-it-works, footer) ---------- */
+.hero, .hero2,
+#h4-showcase, #h5-stats, #h7-method, #h8-ownership, .banner,
+.site-footer, .lightbox, .modal-dialog, .tone-dark,
+.card-project__label, .film__btn, .film__label, .cs-conf-label, .lab-masonry__zoom, .cs-diagram { /* last row: labels/panels on dark scrims or dark panels */
+  --bg: #0C1010;
+  --bg-2: #131918;
+  --text: #F7F7EF;
+  --text-muted: #A9B2AC;               /* 8.8:1 */
+  --orange-ink: #FF4F00;               /* 5.81:1 on dark */
+  --orange-large: #FF4F00;
+  --glass: rgba(255, 255, 255, 0.035);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-opaque-fallback: #161B1A;
+  --glass-opaque-fallback-2: #1C2221;
+  --focus-ring: var(--orange);
+  --orange-glow: rgba(255, 79, 0, 0.45);
+  --glow-orange-section: rgba(255, 79, 0, 0.16);
+  --glow-purple-section: rgba(85, 133, 114, 0.12); /* reference mint */
+  --shadow-neon: 0 0 24px var(--orange-glow);
+  --shadow-neon-hover: 0 0 32px var(--orange-glow);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --border-hover: rgba(255, 255, 255, 0.28);
+  --glass-hover: rgba(255, 255, 255, 0.08);
+  --orange-tint: rgba(255, 79, 0, 0.08);
+  --scrim: rgba(8, 12, 10, 0.72);
+  --input-fill: rgba(12, 16, 16, 0.55);
+  color-scheme: dark;
+  color: var(--text);
+}
+#h4-showcase, #h5-stats, #h7-method, .hero, .hero2 { background: var(--bg); }
+.banner { background: #080C0A; border-block-color: rgba(255, 79, 0, 0.5); }
+.site-footer { background: #080C0A; border-block-start-color: transparent; }
+
+/* Grey band for the closing CTA on every page (reference "contact" band) */
+#h14-cta, .lab-cta, #c14-cta, #w6-cta { background: var(--bg-band); }
+#h14-cta .glow--cta, .lab-cta .glow, #c14-cta .glow { opacity: 0.6; }
+
+/* ---------- Header: light frosted bar like the reference ---------- */
+.site-header { background: rgba(248, 248, 244, 0.94); border-block-end-color: rgba(25, 35, 27, 0.08); box-shadow: var(--shadow-header); }
+.site-header--opaque, .no-blur .site-header, html.menu-open .site-header--fixed { background: #F8F8F4; }
+@supports not ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) { .site-header { background: #F8F8F4; } }
+
+.site-header--hidden .header-cta { box-shadow: none; } /* its glow used to peek below the top edge */
+.site-header--hidden .header-cta::after { opacity: 0; }
+
+/* ---------- Small orange text on light → darker orange that passes AA ---------- */
+.value__n, .join-tile__cta, .inforow dd a, .cs-loss__k, .cs-challenges__n, .c7-feature__n, .cs-node--core,
+.cs-cta__mail:hover, .btn--ghost:hover, .btn--ghost.is-hover, .breadcrumb a:hover, .faq summary:hover,
+.faq__answer a, .field .req, .form-success a, .glass-card .arrow, .card-project__result strong, .card-info dd a,
+.modal__member-link, .clear-link:hover, .end-cta a, .stk-count b, .stk-cta,
+.chip[aria-pressed='true'], .chip[aria-current='true'], .chip.is-active,
+.chip.is-active .chip__count, .chip[aria-pressed='true'] .chip__count, .chip[aria-current='true'] .chip__count,
+.chip-group input:checked + label, .chip-group label.is-checked { color: var(--orange-ink); }
+
+/* Large orange text sitting on light tints */
+.final-cta h2 .kw, .metric .num, .c1 .result .num, .cs-quote blockquote::before { color: var(--orange-large); }
+
+/* ---------- Leftover dark-only colours ---------- */
+.media { border-color: var(--glass-border); }
+.stats-strip { border-block-color: var(--glass-border); }
+.footer-col details summary, .footer-badge-slot, .footer-legal { border-color: rgba(255, 255, 255, 0.08); }
+.glass-card::after { background: var(--glass-hover); }
+.glow--cta { background:
+  radial-gradient(720px 420px at 50% 60%, rgba(255, 79, 0, 0.12), transparent 70%),
+  radial-gradient(640px 400px at 20% 90%, rgba(88, 106, 66, 0.1), transparent 70%); }
+.cursor-light { mix-blend-mode: normal; }
+.hero2-pill { background: linear-gradient(#0C1010, #0C1010) padding-box, linear-gradient(90deg, #ff4f00, rgba(255, 255, 255, 0.3)) border-box; }
+.hero2-media::before { background:
+  radial-gradient(46% 9% at 74% 47%, rgba(255, 214, 170, 0.55), rgba(255, 130, 50, 0.32) 45%, transparent 75%),
+  radial-gradient(62% 22% at 76% 48%, rgba(255, 79, 0, 0.30), rgba(255, 79, 0, 0.08) 60%, transparent 80%),
+  radial-gradient(40% 20% at 62% 74%, rgba(85, 133, 114, 0.16), transparent 75%); }
+#h7-method.is-fly .step { background: #131918; }
+.modal__transcript { background: rgba(12, 16, 16, 0.4); }

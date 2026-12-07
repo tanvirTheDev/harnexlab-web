@@ -27,12 +27,12 @@
 } /* R-M15: .62/.40/.82 dark floor under nav + headline over ANY frame; brand overlay = the .16 radial */
 .hero-overlay::after { /* Tier 1 / pre-WebGL: calm backdrop behind the logo (the shader does this itself once drawing) */
   content: ''; position: absolute; inset: 0;
-  background: radial-gradient(min(36vw, 480px) min(34vw, 460px) at 74% 52%, rgba(8, 10, 16, 0.55), rgba(8, 10, 16, 0.28) 55%, transparent 100%);
+  background: radial-gradient(min(36vw, 480px) min(34vw, 460px) at 74% 52%, rgba(10, 8, 6, 0.55), rgba(10, 8, 6, 0.28) 55%, transparent 100%);
   transition: opacity 0.6s ease-out;
 }
 .hero[data-gl='on'] .hero-overlay::after { opacity: 0; }
-@media (max-width: 1023px) { .hero-overlay::after { background: radial-gradient(min(40vw, 360px) min(38vw, 340px) at 76% 52%, rgba(8, 10, 16, 0.55), rgba(8, 10, 16, 0.28) 55%, transparent 100%); } }
-@media (max-width: 767px) { .hero-overlay::after { background: radial-gradient(240px 220px at 50% calc(100% - 150px), rgba(8, 10, 16, 0.55), rgba(8, 10, 16, 0.28) 55%, transparent 100%); } }
+@media (max-width: 1023px) { .hero-overlay::after { background: radial-gradient(min(40vw, 360px) min(38vw, 340px) at 76% 52%, rgba(10, 8, 6, 0.55), rgba(10, 8, 6, 0.28) 55%, transparent 100%); } }
+@media (max-width: 767px) { .hero-overlay::after { background: radial-gradient(240px 220px at 50% calc(100% - 150px), rgba(10, 8, 6, 0.55), rgba(10, 8, 6, 0.28) 55%, transparent 100%); } }
 .hero-inner { position: relative; z-index: 2; max-inline-size: 1280px; margin-inline: auto; inline-size: 100%; padding-inline: var(--pad); }
 .hero h1 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1.05; font-weight: 700; max-inline-size: 14ch; }
 .hero .sub { font-size: clamp(16px, 1.6vw, 19px); margin-block: 18px 28px; max-inline-size: 56ch; color: var(--text); } /* R-M15 */
@@ -184,10 +184,40 @@ html.motion-on .marquee-row.is-marquee {
 .banner p { color: var(--text); max-inline-size: 640px; margin: 10px auto 0; }
 
 /* ============ H9 · Culture ============ */
-.culture { display: grid; grid-template-columns: 2fr 1fr; gap: 28px; margin-block-start: 24px; align-items: start; }
+.culture { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; margin-block-start: 24px; align-items: center; }
 .masonry { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.masonry .media { aspect-ratio: 4 / 3; }
+.masonry .media, .masonry .culture-ph { aspect-ratio: 4 / 3; }
 .masonry .tall { grid-row: span 2; aspect-ratio: auto; }
+.culture-ph { position: relative; margin: 0; border-radius: 16px; overflow: hidden; background: var(--bg-2); border: 1px solid var(--glass-border); }
+.culture-ph img { object-fit: cover; }
+.culture-film .film { margin-block-start: 0; }
+
+/* Culture hover (fine pointer only; transform/opacity only, R-M12): the hovered photo lifts, zooms and shows its caption
+   with an orange ring; the others dim so it takes the spotlight. Touch screens keep the plain grid. */
+.culture-ph figcaption {
+  position: absolute; inset-inline: 0; inset-block-end: 0; z-index: 1; padding: 36px 14px 12px; pointer-events: none;
+  font-size: 13px; font-weight: 500; line-height: 1.35; color: #F7F7EF; background: linear-gradient(transparent, rgba(8, 12, 10, 0.82));
+  opacity: 0; transform: translateY(10px);
+}
+.culture-ph::after {
+  content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 79, 0, 0.75); opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .culture-ph { transition: opacity 0.4s var(--ease-standard), transform 0.5s var(--ease-decelerate); }
+  .culture-ph img { transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .culture-ph figcaption { transition: opacity 0.35s var(--ease-standard), transform 0.45s var(--ease-decelerate); }
+  .culture-ph::after { transition: opacity 0.35s var(--ease-standard); }
+  .culture-ph:hover { transform: translateY(-4px); }
+  .culture-ph:hover img { transform: scale(1.07); }
+  .culture-ph:hover figcaption { opacity: 1; transform: none; }
+  .culture-ph:hover::after { opacity: 1; }
+  .masonry:has(.culture-ph:hover) .culture-ph:not(:hover) { opacity: 0.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .culture-ph, .culture-ph img, .culture-ph figcaption { transition: none; }
+  .culture-ph:hover, .culture-ph:hover img { transform: none; }
+}
 .day-video { aspect-ratio: 9 / 16; max-block-size: 560px; inline-size: 100%; }
 @media (max-width: 899px) { .culture { grid-template-columns: 1fr; } .day-video { aspect-ratio: 16 / 9; } }
 @media (max-width: 599px) { .masonry { grid-template-columns: repeat(2, 1fr); } }
@@ -327,3 +357,174 @@ html.motion-on .marquee-row.is-marquee {
 #h3-team .card-member__role { font-size: 13px; margin-block-end: 10px; }
 #h3-team .skill-tags { flex-wrap: nowrap; overflow: hidden; gap: 6px; }
 #h3-team .skill-tag { font-size: 12px; padding: 2px 8px; flex: none; }
+
+/* Team portraits (placeholder stock, see content/media.ts TEAM_PHOTOS) */
+.card-member__img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 18%; }
+.card-member__photo::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 62%, rgba(10, 10, 10, 0.35)); }
+#h3-team .skill-tags > :nth-child(n + 3) { display: none; } /* two tags fit the card cleanly; the third was clipped */
+
+/* ============ H3 · Team card hover: colour wakes up, 3D tilt (JS), cursor light, orange ring, CTA pill, siblings dim ============
+   Transform/opacity only (R-M12), no blur (R-M14). Same states on :focus-visible. Touch keeps full-colour photos (no hover there). */
+:is(#h3-team, #l2-members) .card-member { transform-origin: 50% 55%; transition: opacity 0.45s var(--ease-standard), transform var(--duration-base) var(--ease-standard); }
+:is(#h3-team, #l2-members).has-tilt .card-member { transition: opacity 0.45s var(--ease-standard); will-change: transform; } /* GSAP owns transform */
+:is(#h3-team, #l2-members) .card-member::before { /* gradient ring */
+  content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: linear-gradient(140deg, var(--orange), rgba(255, 79, 0, 0.1) 38%, rgba(255, 236, 220, 0.55) 68%, var(--orange));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0; transition: opacity 0.4s var(--ease-standard);
+}
+.card-member__img { transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1); }
+.cm-mono, .cm-spot, .cm-cta { position: absolute; pointer-events: none; }
+.cm-mono { inset: 0; background: #777; mix-blend-mode: saturation; opacity: 0; transition: opacity 0.7s var(--ease-standard); }
+.cm-spot {
+  inset-block-start: 0; inset-inline-start: 0; inline-size: 240px; block-size: 240px; margin: -120px 0 0 -120px; z-index: 1;
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 200, 160, 0.42), rgba(255, 79, 0, 0.16) 50%, transparent 100%);
+  mix-blend-mode: screen; opacity: 0; transition: opacity 0.4s var(--ease-standard);
+}
+.cm-cta {
+  inset-inline-start: 10px; inset-block-end: 10px; z-index: 2; display: inline-flex; gap: 4px; align-items: center;
+  padding: 5px 10px; border-radius: 999px; background: var(--orange); color: #0a0a0a;
+  font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none;
+  opacity: 0; transform: translateY(12px); transition: opacity 0.35s var(--ease-standard), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cm-cta__arrow { display: inline-block; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+:is(#h3-team, #l2-members) .card-member__name { position: relative; display: inline-block; }
+:is(#h3-team, #l2-members) .card-member__name::after {
+  content: ''; position: absolute; inset-inline: 0; inset-block-end: -3px; block-size: 2px; border-radius: 2px; background: var(--orange);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cm-mono { opacity: 0.72; } /* at rest: quiet, near-monochrome wall */
+  :is(#h3-team, #l2-members) .card-member:hover .cm-mono { opacity: 0; }
+  :is(#h3-team, #l2-members) .card-member:hover::before { opacity: 1; }
+  :is(#h3-team, #l2-members) .card-member:hover .card-member__img { transform: scale(1.08); }
+  :is(#h3-team, #l2-members) .card-member:hover .cm-spot { opacity: 1; }
+  :is(#h3-team, #l2-members) .card-member:hover .cm-cta { opacity: 1; transform: none; transition-delay: 0.06s; }
+  :is(#h3-team, #l2-members) .card-member:hover .cm-cta__arrow { transform: translate(2px, -2px); }
+  :is(#h3-team, #l2-members) .card-member:hover .card-member__name::after { transform: scaleX(1); }
+  :is(#h3-team, #l2-members):has(.card-member:hover) .card-member:not(:hover) { opacity: 0.42; }
+  :is(#h3-team, #l2-members):not(.has-tilt) .card-member:hover { transform: translateY(-6px); } /* reduced / no-JS: simple lift */
+}
+:is(#h3-team, #l2-members) .card-member:focus-visible .cm-mono { opacity: 0; }
+:is(#h3-team, #l2-members) .card-member:focus-visible::before { opacity: 1; }
+:is(#h3-team, #l2-members) .card-member:focus-visible .cm-cta { opacity: 1; transform: none; }
+:is(#h3-team, #l2-members) .card-member:focus-visible .card-member__name::after { transform: scaleX(1); }
+/* Room for the lift + scale inside the clipped marquee rows */
+html.motion-on #h3-team .marquee-row.is-marquee { padding-block: 22px 26px; margin-block: -14px -12px; }
+@media (prefers-reduced-motion: reduce) {
+  :is(#h3-team, #l2-members) .card-member, .card-member__img, .cm-cta, .cm-cta__arrow, :is(#h3-team, #l2-members) .card-member__name::after { transition-duration: 0.01s; }
+  :is(#h3-team, #l2-members) .card-member:hover .card-member__img, :is(#h3-team, #l2-members):not(.has-tilt) .card-member:hover { transform: none; }
+}
+
+/* ============ H4 · "Work that speaks" stacking deck ============
+   Base = pure CSS sticky stack (every device, JS off): each panel sticks a little lower than the one before,
+   so the next project slides up and lands on top. lib/motion/stack.ts adds depth on desktop (transform/opacity only). */
+.stk-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; margin-block-end: 28px; }
+.stk-head h2 { margin: 0; }
+.stk-head .chip-row { margin: 0; }
+.stk { list-style: none; margin: 0; padding: 0; }
+.stk-item {
+  position: sticky; inset-block-start: calc(var(--header-h) + 20px + var(--i) * 14px);
+  margin-block-end: 14vh;
+}
+.stk-item:last-child { margin-block-end: 0; }
+.stk-card {
+  position: relative; display: grid; grid-template-columns: 1.45fr 1fr; block-size: min(72vh, 600px);
+  border-radius: 24px; overflow: hidden; isolation: isolate; text-decoration: none; color: var(--text);
+  background: linear-gradient(160deg, #17171b, #0c0c0e); border: 1px solid var(--glass-border);
+  box-shadow: 0 -24px 48px rgba(0, 0, 0, 0.55); transform-origin: 50% 0;
+}
+.stk-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.stk-media { position: relative; overflow: hidden; background: #0b0b0d; }
+.stk-media .card-loop { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.stk-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 70%, rgba(12, 12, 14, 0.6)); pointer-events: none; }
+.stk-info {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: clamp(24px, 3vw, 44px);
+  background: radial-gradient(90% 70% at 100% 0%, rgba(255, 79, 0, 0.14), transparent 60%);
+}
+.stk-count { margin-block-end: auto; font-size: 13px; letter-spacing: 0.12em; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.stk-count b { color: var(--orange); font-size: 15px; font-weight: 600; }
+.stk-cat { font-size: 12px; font-weight: 500; letter-spacing: var(--tracking-caption); text-transform: uppercase; color: var(--text-muted); }
+.stk-title { font-family: var(--font-heading); font-size: clamp(28px, 3.1vw, 44px); font-weight: 600; line-height: 1.05; }
+.stk-result { font-size: clamp(16px, 1.5vw, 20px); color: var(--text); }
+.stk-cta { display: inline-flex; gap: 6px; align-items: center; color: var(--orange); font-weight: 600; font-size: 15px; margin-block-start: 6px; }
+.stk-cta span { display: inline-block; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.stk-progress { position: absolute; inset-block-start: 0; inset-inline: 0; block-size: 3px; z-index: 2; background: var(--orange); transform: scaleX(var(--p)); transform-origin: left; }
+.stk-shade { position: absolute; inset: 0; z-index: 3; background: #050506; opacity: 0; pointer-events: none; }
+/* Closing panel */
+.stk-card--end {
+  grid-template-columns: 1fr; place-content: center; gap: 14px; padding: clamp(28px, 5vw, 72px); block-size: min(44vh, 380px);
+  background: radial-gradient(120% 120% at 0% 100%, #c23a00, transparent 60%), linear-gradient(135deg, #ff6a26, #ff4f00 55%, #d84300);
+  border-color: transparent; color: #0a0a0a;
+}
+.stk-card--end .stk-progress { background: #0a0a0a; }
+.stk-end__kicker { font-size: 13px; font-weight: 600; letter-spacing: var(--tracking-caption); text-transform: uppercase; }
+.stk-end__title { font-family: var(--font-heading); font-size: clamp(36px, 5.4vw, 76px); font-weight: 600; line-height: 1; }
+.stk-end__title span { display: inline-block; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .stk-card:hover .card-loop { transform: scale(1.05); }
+  .stk-card:hover .stk-cta span { transform: translate(3px, -3px); }
+  .stk-card--end:hover .stk-end__title span { transform: translateX(10px); }
+}
+@media (max-width: 767px) {
+  .stk-item { inset-block-start: calc(var(--header-h) + 12px + var(--i) * 10px); margin-block-end: 8vh; }
+  .stk-card { grid-template-columns: 1fr; grid-template-rows: 1fr auto; block-size: min(76svh, 620px); border-radius: 20px; }
+  .stk-media::after { background: linear-gradient(180deg, transparent 60%, rgba(12, 12, 14, 0.7)); }
+  .stk-info { padding: 20px; gap: 10px; }
+  .stk-title { font-size: 26px; }
+  .stk-card--end { block-size: min(36svh, 300px); }
+}
+@media (prefers-reduced-motion: reduce) { .stk-media .card-loop, .stk-cta span, .stk-end__title span { transition: none; } }
+
+/* ============ Wow 3 · H7 method fly-through (lib/motion/pin.ts adds .is-fly on desktop + motion-on) ============ */
+/* Steps that have flown past the camera sit behind the viewer (z > perspective) and project huge, invisible boxes
+   that used to add ~1.7k px of blank scroll below the footer. Clip to the section (= the viewport while pinned). */
+#h7-method.is-fly { overflow: clip; }
+#h7-method.is-fly .container { position: relative; }
+#h7-method.is-fly .eyebrow, #h7-method.is-fly h2 { position: relative; z-index: 2; }
+#h7-method.is-fly .steps {
+  position: relative; z-index: 1; display: block; block-size: min(62vh, 560px); min-block-size: 420px; margin-block-start: 8px;
+  perspective: 1000px; perspective-origin: 50% 46%; transform-style: preserve-3d;
+}
+#h7-method.is-fly .step {
+  position: absolute; inset-inline-start: 50%; inset-block-start: 50%; translate: -50% -50%; inline-size: min(580px, 48vw); margin: 0;
+  padding: 40px 44px 44px; background: #100d0b; will-change: transform, opacity; backface-visibility: hidden; overflow: hidden;
+}
+#h7-method.is-fly .step::after { /* ghost numeral */
+  content: attr(data-step); position: absolute; inset-block-start: -18px; inset-inline-end: 18px; pointer-events: none;
+  font: 700 170px / 1 var(--font-heading); color: transparent; -webkit-text-stroke: 1px rgba(255, 79, 0, 0.32); letter-spacing: -0.04em;
+}
+#h7-method.is-fly .step h3 { font-size: 40px; letter-spacing: -0.01em; margin-block: 6px 10px; }
+#h7-method.is-fly .step p { font-size: 18px; line-height: 1.55; max-inline-size: 34ch; }
+#h7-method.is-fly .step.is-lit { border-color: rgba(255, 79, 0, 0.55); }
+.fly-tunnel { position: absolute; inset-inline: 0; perspective: 1000px; perspective-origin: 50% 46%; transform-style: preserve-3d; pointer-events: none; z-index: 0; }
+.fly-ring {
+  position: absolute; inset-inline-start: 50%; inset-block-start: 50%; inline-size: min(1100px, 86vw); block-size: 100%; translate: -50% -50%;
+  border: 1px solid rgba(255, 79, 0, 0.28); border-radius: 36px; opacity: 0; will-change: transform, opacity;
+  box-shadow: inset 0 0 60px rgba(255, 79, 0, 0.05);
+}
+
+/* ============ Wow 4 · H5 particle stats canvas (lib/motion/particles.ts, decorative tier only) ============ */
+#h5-stats { position: relative; }
+.pfx-canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; pointer-events: none; z-index: 2; }
+
+/* ============ Wow 5 · final CTA light (lib/motion/ctalight.ts) ============ */
+.cta-rise { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.cta-rise__dome {
+  position: absolute; inset-inline: 8%; inset-block-end: -38%; block-size: 85%; border-radius: 50%; transform-origin: 50% 100%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255, 79, 0, 0.16), rgba(255, 79, 0, 0.06) 55%, transparent 72%); opacity: 0;
+}
+.cta-rise__line {
+  position: absolute; inset-inline: 12%; inset-block-end: 22%; block-size: 1px; transform-origin: 50% 50%; opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 140, 70, 0.55) 30%, rgba(255, 225, 200, 0.75) 50%, rgba(255, 140, 70, 0.55) 70%, transparent);
+}
+.final-cta .container { position: relative; z-index: 1; }
+.kw.has-sheen { position: relative; display: inline-block; }
+.kw-sheen {
+  position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 55%; overflow: hidden; pointer-events: none; opacity: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%, #000 55%, transparent); mask-image: linear-gradient(90deg, transparent, #000 45%, #000 55%, transparent);
+}
+.kw-sheen__txt { position: absolute; inset-block-start: 0; inset-inline-start: 0; white-space: nowrap; color: #fff3ea; text-shadow: 0 0 18px rgba(255, 150, 90, 0.6); }
+.btn--primary.is-ignite::after { opacity: 1; transition-duration: 0.25s; }
