@@ -15,6 +15,8 @@ export const site = {
     { label: 'GitHub', short: 'gh', href: '[github-url]' },
   ],
   deckHref: undefined as string | undefined, // slot off until a deck exists
+  calUrl: undefined as string | undefined, // Cal.com booking page URL; the /contact calendar appears once set
+  founder: { name: '[Founder name]', role: '[Founder role]' },
   facts: { people: 25, yearsEach: 15, combinedYears: '375+', skills: '35+' }, // PRD numbers only
 } as const;
 

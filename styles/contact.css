@@ -1,0 +1,90 @@
+/* ============ /contact ============ */
+.ct-hero { padding-block: 32px 72px; overflow: clip; }
+.ct-hero__grid { display: grid; gap: 40px; align-items: center; }
+.ct-hero h1 { font-size: clamp(40px, 5.6vw, 76px); line-height: 1.02; letter-spacing: -0.02em; max-inline-size: 14ch; }
+.ct-hero h1 .kw { color: var(--orange-large); }
+.ct-hero__sub { color: var(--text-muted); font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; max-inline-size: 44ch; margin-block-start: 18px; }
+.ct-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-block-start: 28px; }
+.ct-link { display: inline-flex; align-items: center; min-block-size: 44px; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Complex in → mark → simple out. Positions here are the static picture; motion only moves and fades them. */
+.ct-lock { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1 / 1; inline-size: 100%; max-inline-size: 520px; justify-self: center;
+  border-radius: 28px; background: radial-gradient(70% 70% at 50% 44%, rgba(251, 93, 5, 0.18), transparent 72%), #0B0B0B; }
+.ct-lock__mark { position: absolute; inset: 27% 29% 31%; }
+.ct-lock__mark svg { inline-size: 100%; block-size: 100%; overflow: visible; }
+.ct-lock__orange { fill: var(--orange); }
+.ct-lock__arch { fill: #FFFFFF; }
+.ct-lock__ring { position: absolute; inset: 18% 18% 22%; border-radius: 50%; border: 1px solid rgba(251, 93, 5, 0.3); }
+.ct-lock__ring--2 { inset: 7% 7% 11%; border-color: rgba(255, 255, 255, 0.08); }
+.ct-bit { position: absolute; font-size: 13px; font-weight: 500; white-space: nowrap; padding: 8px 14px; border-radius: 999px;
+  color: var(--text-muted); border: 1px solid var(--glass-border); background: var(--glass-opaque-fallback); }
+.ct-bit--1 { inset: 9% auto auto 6%; }
+.ct-bit--2 { inset: 13% 6% auto auto; }
+.ct-bit--3 { inset: 46% 4% auto auto; }
+.ct-bit--4 { inset: 52% auto auto 4%; }
+.ct-bit--5 { inset: auto 8% 19% auto; }
+.ct-out { position: absolute; inset-block-end: 6%; inset-inline: 0; margin-inline: auto; inline-size: max-content; display: inline-flex; align-items: center; gap: 10px;
+  font-size: 14px; font-weight: 600; padding: 11px 20px; border-radius: 999px; background: var(--orange); color: #0B0B0B; }
+.ct-out i { inline-size: 8px; block-size: 8px; border-radius: 50%; background: #0B0B0B; }
+
+/* Booking */
+.ct-book, .ct-reach, .ct-next { padding-block: 72px; }
+.ct-book { background: var(--bg-2); }
+.ct-book h2, .ct-reach h2, .ct-next h2 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1; max-inline-size: 22ch; }
+.ct-book__grid { display: grid; gap: 24px; margin-block-start: 32px; align-items: stretch; perspective: 1400px; }
+.ct-panel { border-radius: 24px; padding: 24px; min-inline-size: 0; }
+.ct-panel > h3 { font-size: 22px; margin-block-end: 18px; }
+.ct-write { background: var(--bg); border: 1px solid var(--glass-border); box-shadow: var(--shadow-card); }
+.ct-write .form-card { background: none; border: 0; padding: 0; }
+.ct-cal { display: flex; flex-direction: column; background: #0B0B0B; }
+.ct-cal__slot { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; margin-block-end: 24px; text-align: center; }
+.ct-cal__slot p { color: var(--text-muted); font-size: 14px; }
+.ct-cal__grid { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.ct-cal__grid i { aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--glass-border); background: var(--glass); }
+.ct-cal__pick { position: absolute; inset-block-start: 0; inset-inline-start: 0; border-radius: 10px; border: 2px solid var(--orange); box-shadow: 0 0 22px rgba(251, 93, 5, 0.55); opacity: 0; }
+.ct-cal__frame { flex: 1; inline-size: 100%; min-block-size: 640px; border: 0; border-radius: 14px; background: #FFFFFF; }
+.ct-cal .btn { align-self: center; }
+
+.form-meter { display: flex; align-items: center; gap: 12px; margin-block-end: var(--space-5); }
+.form-meter__bar { flex: 1; block-size: 4px; border-radius: 4px; background: var(--glass-border); overflow: hidden; }
+.form-meter__bar i { display: block; block-size: 100%; background: var(--orange); transform-origin: 0 50%; transition: transform 0.45s var(--ease-standard); }
+.form-meter__n { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+
+/* Direct contacts */
+.ct-cards { display: grid; gap: 16px; margin-block-start: 32px; perspective: 1200px; }
+.ct-card { position: relative; overflow: hidden; border: 1px solid var(--glass-border); border-radius: 20px; padding: 22px; background: var(--bg); box-shadow: var(--shadow-card); }
+.ct-card h3 { font: 600 12px / 1 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-block-end: 14px; }
+.ct-card p, .ct-card address { font-style: normal; font-size: 17px; line-height: 1.6; overflow-wrap: anywhere; }
+.ct-card address span, .ct-card--founder p span { display: block; }
+.ct-card--founder p span { font-size: 14px; color: var(--text-muted); }
+.ct-card a { display: inline-flex; align-items: center; min-block-size: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.ct-card::after { content: ''; position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 3px; background: var(--orange); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.4s var(--ease-standard); }
+.ct-copy { min-block-size: 44px; font-size: 14px; font-weight: 600; color: var(--orange-ink); cursor: pointer; background: none; border: 0; padding: 0; }
+.ct-face { display: grid; place-items: center; inline-size: 64px; block-size: 64px; border-radius: 50%; background: var(--bg-2); border: 1px solid var(--glass-border); margin-block-end: 12px; }
+.ct-face svg { inline-size: 28px; block-size: auto; }
+@media (hover: hover) and (pointer: fine) {
+  .ct-card:hover::after { transform: scaleX(1); }
+}
+
+/* Next steps */
+.ct-steps { position: relative; display: grid; gap: 32px; margin-block-start: 40px; }
+.ct-steps li { position: relative; z-index: 1; display: grid; grid-template-columns: 44px 1fr; gap: 4px 18px; align-content: start; }
+.ct-steps__n { grid-row: span 2; inline-size: 44px; block-size: 44px; border-radius: 50%; display: grid; place-items: center; font: 700 17px / 1 var(--font-heading); background: var(--bg); border: 2px solid var(--orange); }
+.ct-steps h3 { font-size: 19px; line-height: 1.3; }
+.ct-steps p { color: var(--text-muted); }
+.ct-steps__line { position: absolute; inset-block: 22px; inset-inline-start: 21px; inline-size: 2px; background: var(--glass-border); }
+.ct-steps__line i { display: block; block-size: 100%; background: var(--orange); transform-origin: 50% 0; }
+
+@media (min-width: 640px) { .ct-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) {
+  .ct-hero__grid { grid-template-columns: 1.1fr 0.9fr; }
+  .ct-book__grid { grid-template-columns: 1fr 1fr; align-items: start; }
+  .ct-cal { position: sticky; inset-block-start: calc(var(--header-h-compact) + 16px); }
+  .ct-steps { grid-template-columns: repeat(3, 1fr); }
+  .ct-steps li { grid-template-columns: 1fr; gap: 10px; }
+  .ct-steps__n { grid-row: auto; }
+  .ct-steps__line { inset-block: 21px auto; inset-inline: 22px calc(33.333% - 22px); inline-size: auto; block-size: 2px; }
+  .ct-steps__line i { transform-origin: 0 50%; }
+}
+@media (min-width: 1100px) { .ct-cards { grid-template-columns: repeat(4, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .form-meter__bar i, .ct-card::after { transition: none; } }

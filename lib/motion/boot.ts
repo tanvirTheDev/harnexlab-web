@@ -5,6 +5,7 @@ import Lenis from 'lenis';
 import { caseStudy } from './case';
 import { caseWow } from './case-wow';
 import { cardStagger } from './cards';
+import { contactWow } from './contact';
 import { countUps } from './countup';
 import { cardMorph } from './morph';
 import { ctaLight } from './ctalight';
@@ -66,6 +67,7 @@ export default function boot(gate: CapabilityGate, opts: { navigate?: (href: str
   caseStudy(ctx);
   galleryReel(ctx); // wow 7
   caseWow(ctx); // wow 8: C9 readout, C10 assembly, C11 deal
+  contactWow(ctx); // wow 9: /contact
   particleStats(ctx); // wow 4: must claim its numbers before count-up
   countUps(ctx);
   marquee(ctx);
