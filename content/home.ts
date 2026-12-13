@@ -3,6 +3,7 @@
  * Which hero the home page shows. 'ribbon' = black + flowing orange light ribbon (procedural WebGL, no video).
  * 'glass' = the previous hero: stock video + liquid-glass Harnexlab logo (also saved as git tag hero-glass-v1).
  */
+import { services } from './services';
 export const HOME_HERO: 'ribbon' | 'glass' = 'glass';
 
 export const hero = {
@@ -94,14 +95,8 @@ export const stats = [
 export const solve = {
   eyebrow: 'What we solve',
   title: 'Problems we solve',
-  cards: [
-    { title: 'Manual reports', body: '[One-line solution]', href: '/services' },
-    { title: 'Slow customer support', body: '[One-line solution]', href: '/services' },
-    { title: '[Problem name]', body: '[One-line solution]', href: '/services' },
-    { title: '[Problem name]', body: '[One-line solution]', href: '/services' },
-    { title: '[Problem name]', body: '[One-line solution]', href: '/services' },
-    { title: '[Problem name]', body: '[One-line solution]', href: '/services' },
-  ],
+  // One card per service (content/services.ts), so the home page and /services never disagree.
+  cards: services.map((s) => ({ title: s.problem, body: s.solution, href: `/services/${s.slug}` })),
 };
 
 /* ---------- H7 · Harness method ---------- */

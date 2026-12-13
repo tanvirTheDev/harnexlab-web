@@ -28,7 +28,7 @@ const withQuery = (path: string, p: { industry?: string; q?: string; page?: numb
   return `${path}${sp.size ? `?${sp}` : ''}`;
 };
 
-function cardFor(p: Project) {
+export function cardFor(p: Project) {
   const m = media[p.media];
   const industry = industries.find((i) => i.slug === p.industry)?.name;
   const category = categories.find((c) => c.slug === p.category)?.name ?? '';

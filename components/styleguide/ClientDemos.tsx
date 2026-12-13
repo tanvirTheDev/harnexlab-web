@@ -32,7 +32,7 @@ export function ModalDemos() {
         title="Meet [Member name]"
         subtitle="[Role] · [__] years · intro video with sound (30–60 s)"
         transcript="[Full transcript text renders here in HTML: present with JS off, crawlable, and the accessible equivalent of the video.]"
-        profileHref="/lab/[member-slug]"
+        profileHref="/lab/member-01"
       />
       <button type="button" className="modal-trigger" disabled>
         <span className="play" aria-hidden="true">▶</span>No video yet

@@ -1,0 +1,71 @@
+/* ============ /industries + industry pages ============ */
+.ind-head { padding-block: 32px 48px; }
+.ind-head h1, .ind-hero h1 { font-size: clamp(38px, 5.6vw, 76px); line-height: 1.04; letter-spacing: -0.02em; max-inline-size: 16ch; overflow-wrap: anywhere; }
+.ind-answer { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.65; max-inline-size: 62ch; margin-block-start: 20px; }
+.ind-sec { padding-block: 80px; overflow-x: clip; } /* slide-in entrances start outside the column */
+.ind-sec h2 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; max-inline-size: 24ch; }
+
+/* Hub deck */
+.ind-deck-sec { padding-block: 0 72px; overflow-x: clip; }
+.ind-deck { display: grid; gap: 16px; perspective: 1200px; }
+@media (min-width: 640px) { .ind-deck { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .ind-deck { grid-template-columns: repeat(3, 1fr); } }
+.ind-deck > li { display: grid; }
+.ind-card { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 16px; min-block-size: 240px; padding: 28px 26px; border-radius: 22px; border: 1px solid var(--glass-border); background: var(--bg); box-shadow: var(--shadow-card); }
+.ind-card__glow { position: absolute; inset-block-start: 0; inset-inline-start: 0; z-index: -1; inline-size: 360px; block-size: 360px; margin: -180px 0 0 -180px; border-radius: 50%; background: radial-gradient(closest-side, rgba(251, 93, 5, 0.22), transparent); opacity: 0; pointer-events: none; }
+.ind-card__k { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange-ink); }
+.ind-card h2 { font-size: clamp(21px, 2vw, 26px); line-height: 1.25; }
+.ind-card h2 a::after { content: ''; position: absolute; inset: 0; }
+.ind-card__meta { display: flex; justify-content: space-between; align-items: center; margin-block-start: auto; font-size: 14px; color: var(--text-muted); }
+.ind-card__meta span { font-size: 22px; transition: transform 0.35s var(--ease-standard), color 0.35s; }
+@media (hover: hover) and (pointer: fine) {
+  .ind-card:hover { border-color: var(--orange); }
+  .ind-card:hover .ind-card__meta span { transform: translate(4px, -4px); color: var(--orange); }
+}
+
+/* Industry hero + dial */
+.ind-hero { padding-block: 32px 72px; overflow-x: clip; }
+.ind-hero__grid { display: grid; gap: 40px; align-items: center; }
+.ind-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 28px; }
+.ind-dial { --d: min(100%, 420px); position: relative; inline-size: var(--d); aspect-ratio: 1; justify-self: center; border-radius: 50%; container-type: inline-size; background: radial-gradient(60% 60% at 50% 50%, rgba(251, 93, 5, 0.22), transparent 70%), #0B0B0B; }
+.ind-dial::before { content: ''; position: absolute; inset: 11%; border-radius: 50%; border: 1px dashed rgba(251, 93, 5, 0.4); }
+.ind-dial ol { position: absolute; inset: 0; }
+.ind-dial li { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; inline-size: 0; block-size: 0; transform: rotate(var(--a)) translateY(-39cqw) rotate(calc(var(--a) * -1)); }
+.ind-dial li a { position: absolute; inset-block-start: -22px; inset-inline-start: -22px; display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%; font: 700 13px / 1 var(--font-heading); border: 1px solid var(--glass-border); background: #161616; transition: background 0.25s, scale 0.25s var(--ease-standard); }
+.ind-dial li a:hover { border-color: var(--orange); scale: 1.12; }
+.ind-dial li a[aria-current='page'] { background: var(--orange); border-color: var(--orange); color: #0B0B0B; box-shadow: 0 0 24px rgba(251, 93, 5, 0.65); }
+.ind-dial__needle { position: absolute; inset: 0; pointer-events: none; }
+.ind-dial__needle i { position: absolute; inset-block-start: 17%; inset-inline: 0; margin-inline: auto; inline-size: 3px; block-size: 17%; border-radius: 2px; background: linear-gradient(var(--orange), transparent); }
+.ind-dial__core { position: absolute; inset: 0; margin: auto; inline-size: 46%; block-size: 34%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+.ind-dial__core svg { inline-size: 58px; block-size: auto; }
+.ind-dial__core b { font: 700 clamp(14px, 4.4cqw, 19px) / 1.2 var(--font-heading); }
+@media (min-width: 900px) { .ind-hero__grid { grid-template-columns: 1.15fr 0.85fr; } }
+
+/* Problem → fix pairs */
+.ind-fixes { background: var(--bg-2); }
+.ind-pairs { display: grid; gap: 28px; margin-block-start: 40px; }
+.ind-pair { display: grid; gap: 10px; align-items: stretch; perspective: 1200px; }
+.ind-pain, .ind-fix { padding: 24px; border-radius: 20px; }
+.ind-pain { background: var(--bg); border: 1px solid var(--glass-border); box-shadow: var(--shadow-card); }
+.ind-fix { background: #0B0B0B; transform-origin: 50% 0; }
+.ind-k { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange-ink); margin-block-end: 10px; }
+.ind-fix .ind-k { color: var(--orange); }
+.ind-pain h3 { font-size: 22px; margin-block-end: 8px; }
+.ind-strike { position: relative; display: inline-block; }
+.ind-strike::after { content: ''; position: absolute; inset-inline: 0; inset-block-start: 55%; block-size: 3px; background: var(--orange); transform: scaleX(var(--cut, 0)); transform-origin: 0 50%; }
+.ind-pain p:last-child { color: var(--text-muted); }
+.ind-fix__t { font-size: 18px; line-height: 1.45; margin-block-end: 14px; }
+.ind-fix a { display: inline-flex; min-block-size: 44px; align-items: center; font-weight: 600; font-size: 14px; color: var(--orange); }
+.ind-link { position: relative; display: grid; place-items: center; min-block-size: 30px; }
+.ind-link i { position: absolute; inset-block: 0; inline-size: 2px; background: var(--orange); transform-origin: 50% 0; }
+.ind-link b { position: relative; display: grid; place-items: center; inline-size: 30px; block-size: 30px; border-radius: 50%; background: var(--orange); color: #0B0B0B; rotate: 90deg; }
+@media (min-width: 900px) {
+  .ind-pair { grid-template-columns: 1fr 96px 1fr; gap: 0; }
+  .ind-fix { transform-origin: 0 50%; }
+  .ind-link i { inset-block: auto; inset-inline: 0; inline-size: auto; block-size: 2px; transform-origin: 0 50%; }
+  .ind-link b { rotate: none; }
+}
+
+.ind-work .workgrid { margin-block-start: 32px; }
+.ind-work__all { margin-block-start: 28px; }
+@media (prefers-reduced-motion: reduce) { .ind-card__meta span, .ind-dial li a { transition: none; } }

@@ -121,19 +121,19 @@ export default function Styleguide() {
           </div>
           <h3 className="sg-h3">Member card</h3>
           <div className="grid">
-            <MemberCard member={{ slug: '[member-slug]', name: '[Member name]', role: '[Role]', skills: ['[Skill]', '[Skill]', '[Skill]'], previewHint: 'Hover plays preview' }} />
-            <MemberCard className="is-hover" member={{ slug: '[member-slug]', name: '[Member name]', role: '[Role]', skills: ['[Skill]', '[Skill]', '[Skill]'] }} />
+            <MemberCard member={{ slug: 'member-01', name: '[Member name]', role: '[Role]', skills: ['[Skill]', '[Skill]', '[Skill]'], previewHint: 'Hover plays preview' }} />
+            <MemberCard className="is-hover" member={{ slug: 'member-01', name: '[Member name]', role: '[Role]', skills: ['[Skill]', '[Skill]', '[Skill]'] }} />
           </div>
           <h3 className="sg-h3">Project card</h3>
           <div className="grid">
-            <ProjectCard project={{ slug: '[project-slug]', title: '[Project name]', category: 'AI & Automation', industry: '[Industry]', result: '[__%]', resultLabel: 'reporting time cut' }} />
-            <ProjectCard labelShown project={{ slug: '[project-slug]', title: '[Project name]', category: 'Web & SaaS', industry: '[Industry]', result: '[__%]', resultLabel: '[result]' }} className="is-hover" />
-            <ProjectCard project={{ slug: '[project-slug]', title: '[Project name]', descriptor: 'a [country] [industry] company', category: 'Enterprise', industry: '[Industry]', result: '[__%]', resultLabel: '[result]', confidential: true }} />
+            <ProjectCard project={{ slug: 'project-01', title: '[Project name]', category: 'AI & Automation', industry: '[Industry]', result: '[__%]', resultLabel: 'reporting time cut' }} />
+            <ProjectCard labelShown project={{ slug: 'project-01', title: '[Project name]', category: 'Web & SaaS', industry: '[Industry]', result: '[__%]', resultLabel: '[result]' }} className="is-hover" />
+            <ProjectCard project={{ slug: 'project-01', title: '[Project name]', descriptor: 'a [country] [industry] company', category: 'Enterprise', industry: '[Industry]', result: '[__%]', resultLabel: '[result]', confidential: true }} />
           </div>
           <h3 className="sg-h3">Info row (the one blurred card)</h3>
           <InfoCard rows={[
             { label: 'Client', value: '[Client name]' }, { label: 'Category', value: <Link href="/work/ai-automation" prefetch={false}>AI &amp; Automation</Link> },
-            { label: 'Industry', value: <a href="/industries/healthcare">Healthcare</a> }, { label: 'Country', value: '[Country]' },
+            { label: 'Industry', value: <Link href="/industries/healthcare">Healthcare</Link> }, { label: 'Country', value: '[Country]' },
             { label: 'Timeline', value: '[__ weeks]' }, { label: 'Services', value: '[Services]' }, { label: 'Live link', value: <a href="[live-url]" rel="noopener">[live-url]</a> },
           ]} />
         </GlowStage>

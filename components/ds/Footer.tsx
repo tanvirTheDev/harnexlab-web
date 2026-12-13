@@ -1,5 +1,6 @@
 import { FooterAccordion } from './FooterAccordion';
 import Link from 'next/link';
+import { services } from '@/content/services';
 import { companyLinks, site } from '@/content/site';
 import { industries, visibleCategories } from '@/content/taxonomy';
 import { LogoMark } from './Logo';
@@ -53,7 +54,7 @@ export function SiteFooter({ badges = [], labelSuffix = '' }: { badges?: BadgeDa
             )}
           </div>
           {col('Work', [{ label: 'All work', href: '/work' }, ...visibleCategories.map((c) => ({ label: c.name, href: `/work/${c.slug}` }))])}
-          {col('Services', [{ label: '[Service pages: admin-managed list]', href: '/services' }])}
+          {col('Services', services.map((s) => ({ label: s.name, href: `/services/${s.slug}` })))}
           {col('Industries', industries.map((i) => ({ label: i.name, href: `/industries/${i.slug}` })))}
           {col('Company', [...companyLinks])}
           <div className="footer-col footer-contact">
