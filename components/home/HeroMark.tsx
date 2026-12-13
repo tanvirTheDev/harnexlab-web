@@ -9,9 +9,9 @@ export function HeroMark() {
     <svg className="hero-mark" viewBox={`${MARK_BOX.x} ${MARK_BOX.y} ${MARK_BOX.w} ${MARK_BOX.h}`} aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="hm-a" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FF7A33" />
-          <stop offset="0.55" stopColor="#FF4F00" />
-          <stop offset="1" stopColor="#C23A00" />
+          <stop offset="0" stopColor="#FF8438" />
+          <stop offset="0.55" stopColor="#FB5D05" />
+          <stop offset="1" stopColor="#BE4500" />
         </linearGradient>
         <linearGradient id="hm-b" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#FFF3E8" />

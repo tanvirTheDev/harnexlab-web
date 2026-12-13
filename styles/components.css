@@ -9,7 +9,7 @@
   /* Derived constants used by several components (not in tokens.css). */
   --border-hover: rgba(255, 255, 255, 0.28);
   --glass-hover: rgba(255, 255, 255, 0.1);
-  --orange-tint: rgba(255, 79, 0, 0.08);
+  --orange-tint: rgba(251, 93, 5, 0.08);
   --scrim: rgba(10, 10, 10, 0.72);
   --input-fill: rgba(10, 10, 10, 0.55); /* R-m18 */
 }
@@ -438,7 +438,7 @@ html:not(.js) .header-cta--bar { display: inline-flex; margin-inline-start: auto
 /* ---------- Footer finale (wow 6 · lib/motion/footer.ts). Static and complete without JS / with reduced motion. ---------- */
 .site-footer { position: relative; overflow: hidden; padding-block-end: 28px; }
 .foot-line { position: absolute; inset-block-start: 0; inset-inline: 0; block-size: 1px; transform-origin: 0 50%; pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(255, 79, 0, 0.9) 20%, rgba(255, 140, 80, 0.9) 50%, rgba(255, 79, 0, 0.9) 80%, transparent); }
+  background: linear-gradient(90deg, transparent, rgba(251, 93, 5, 0.9) 20%, rgba(255, 140, 80, 0.9) 50%, rgba(251, 93, 5, 0.9) 80%, transparent); }
 .footer-id__mark { display: inline-flex; min-block-size: 44px; align-items: center; border-radius: 6px; margin-block-end: var(--space-4); }
 .footer-id__mark .logo__mark { inline-size: 40px; block-size: 36px; }
 .footer-id__mark:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }

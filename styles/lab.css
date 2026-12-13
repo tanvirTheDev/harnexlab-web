@@ -73,7 +73,7 @@ dialog.lightbox:not([open]) { display: none; }
 .film { margin-block-start: 24px; }
 .film__frame { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; border: 1px solid var(--glass-border); background: #0b0b0d; }
 .film__poster { object-fit: cover; }
-.film__frame--portrait { background: radial-gradient(90% 120% at 85% 30%, rgba(255, 79, 0, 0.32), transparent 60%), linear-gradient(160deg, #1a1410, #0b0b0d 70%); }
+.film__frame--portrait { background: radial-gradient(90% 120% at 85% 30%, rgba(251, 93, 5, 0.32), transparent 60%), linear-gradient(160deg, #1a1410, #0b0b0d 70%); }
 .film__portrait { position: absolute; inset-block: 0; inset-inline-end: 6%; block-size: 100%; inline-size: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
 .film__frame--portrait .film__shade { background: linear-gradient(90deg, rgba(10, 8, 6, 0.55), transparent 70%); }
@@ -92,7 +92,7 @@ dialog.lightbox:not([open]) { display: none; }
 /* Film hover (home Culture + Lab + profiles). The whole frame opens the film: the button's ::before stretches over
    .film__play (its nearest positioned box), so the button must never get a transform (that would re-anchor it). */
 .film__frame { cursor: pointer; }
-.film__frame::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1.5px rgba(255, 79, 0, 0.75); opacity: 0; }
+.film__frame::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1.5px rgba(251, 93, 5, 0.75); opacity: 0; }
 .film .film__btn::before { content: ''; position: absolute; inset: 0; }
 .film .film__btn:hover, .film .film__btn.is-hover { transform: none; }
 .film__label { pointer-events: none; }

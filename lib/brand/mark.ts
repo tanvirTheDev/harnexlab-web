@@ -10,5 +10,5 @@ export const MARK_BLACK_PATH = 'M603 83 L1500 83 A100 100 0 0 1 1590 235 L1177 9
 export const MARK_BOX = { x: 0, y: 80, w: 1600, h: 1440 } as const;
 export const MARK_CENTER = { x: 800, y: 799 } as const;
 export const MARK_HEIGHT = 1432; // y 83…1515
-export const BRAND_ORANGE = '#FF4F00';
+export const BRAND_ORANGE = '#FB5D05';
 export const BRAND_BLACK = '#0B0B0B';

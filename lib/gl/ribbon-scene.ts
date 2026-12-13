@@ -70,7 +70,7 @@ void main(){
   float v = (acc + haze) * smoothstep(-.62 * ax, .02, x) * (1. - .55 * smoothstep(.55, 1.2, abs(p.y)));
   v *= uIntro;
 
-  vec3 deep = vec3(.30, .05, .0), ember = vec3(1., .31, 0.), hot = vec3(1., .86, .66);
+  vec3 deep = vec3(.30, .05, .0), ember = vec3(.984, .365, .02), hot = vec3(1., .86, .66);
   vec3 col = mix(deep, ember, smoothstep(.02, .55, v));
   col = mix(col, hot, smoothstep(.65, 1.5, v));
   col *= smoothstep(0., .08, v);

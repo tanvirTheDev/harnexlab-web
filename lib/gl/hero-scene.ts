@@ -137,7 +137,7 @@ void main(){
                + vid(q0 + vec2(fr, fr) * .7) + vid(q0 - vec2(fr, fr) * .7) + vid(q0 + vec2(fr, -fr) * .7) + vid(q0 - vec2(fr, -fr) * .7)) * .125;
     col = mix(col, frost, uFull > .5 ? .72 : .6);
   }
-  vec3 orange = vec3(1., .31, 0.);
+  vec3 orange = vec3(.984, .365, .02);
   // orange wedge: warm glass, still refracting the video; black triangle: smoked glass with a bright edge
   vec3 colA = col * vec3(.95, .50, .30) * .85 + orange * (.30 + .22 * t) + vec3(.03, .01, 0.);
   vec3 colB = col * .30 + vec3(.012, .011, .010);
@@ -210,7 +210,7 @@ void main(){
   float r = length(c);
   if (r > .5) discard;
   float soft = 1. - smoothstep(.15, .5, r);
-  vec3 col = mix(mix(vec3(1., .31, 0.), vec3(1., .86, .72), vMix * .8), mix(vec3(.80, .74, .70), vec3(1., .94, .88), vMix), vShape);
+  vec3 col = mix(mix(vec3(.984, .365, .02), vec3(1., .86, .72), vMix * .8), mix(vec3(.80, .74, .70), vec3(1., .94, .88), vMix), vShape);
   gl_FragColor = vec4(col, soft * vA);
 }
 `;

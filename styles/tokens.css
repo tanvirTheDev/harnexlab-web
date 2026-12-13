@@ -13,8 +13,8 @@
   --bg-2: #141418;          /* Alternate sections */
   --text: #F5F3EF;          /* Main text */
   --text-muted: #A8A6A1;    /* Secondary text */
-  --orange: #FF4F00;        /* CTAs, neon light, key words */
-  --orange-glow: rgba(255,79,0,.45); /* Neon shadow and glow */
+  --orange: #FB5D05;        /* CTAs, neon light, key words */
+  --orange-glow: rgba(251, 93, 5,.45); /* Neon shadow and glow */
   --glass: rgba(255,255,255,.06);    /* Glass card fill */
   --glass-border: rgba(255,255,255,.14); /* Glass card border */
 
@@ -41,7 +41,7 @@
        --orange 3.79:1 (LARGE TEXT ONLY). See color-system.md §3.
      Tier 2 · neon --orange-glow (.45): CTA / active filter / hero accents ONLY. NEVER under text. */
   --glow-section-alpha-max: .16;
-  --glow-orange-section: rgba(255,79,0,.16);
+  --glow-orange-section: rgba(251, 93, 5,.16);
   --glow-purple-section: rgba(120,60,255,.16);
   --glow-purple: var(--glow-purple-section);  /* back-compat alias — was .30, now capped at tier-1 .16 */
 

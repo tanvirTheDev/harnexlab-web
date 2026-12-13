@@ -44,13 +44,13 @@
 .cs-split__fig { margin: 0; border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 10; position: relative; background: #0b0b0d; border: 1px solid var(--glass-border); }
 .cs-split__fig > img, .cs-split__fig .cs-loop { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
 @media (max-width: 899px) { .cs-split { grid-template-columns: 1fr; } }
-.cs-loss { margin-block-start: 22px; padding: 18px 20px; border-inline-start: 3px solid var(--orange); background: rgba(255, 79, 0, 0.06); border-radius: 0 12px 12px 0; font-weight: 500; line-height: 1.5; }
+.cs-loss { margin-block-start: 22px; padding: 18px 20px; border-inline-start: 3px solid var(--orange); background: rgba(251, 93, 5, 0.06); border-radius: 0 12px 12px 0; font-weight: 500; line-height: 1.5; }
 .cs-loss__k { display: block; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); margin-block-end: 4px; font-weight: 600; }
 
 /* Media helpers */
 .cs-asset { position: absolute; inset: 0; display: block; }
 .cs-asset .cs-loop, .cs-loop { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
-.cs-standin { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(90% 80% at 30% 20%, rgba(255, 79, 0, 0.28), transparent 60%), linear-gradient(160deg, #18181c, #0b0b0d); }
+.cs-standin { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(90% 80% at 30% 20%, rgba(251, 93, 5, 0.28), transparent 60%), linear-gradient(160deg, #18181c, #0b0b0d); }
 .cs-standin svg { inline-size: 26%; opacity: 0.35; }
 .cs-standin svg path:first-child { fill: var(--orange); }
 .cs-standin svg path:last-child { fill: #fff; }
@@ -69,13 +69,13 @@
 .cs-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 22px; }
 .cs-steps li { display: grid; grid-template-columns: 40px 1fr; column-gap: 16px; }
 .cs-steps__n { grid-row: span 2; inline-size: 40px; block-size: 40px; border-radius: 50%; display: grid; place-items: center; font: 700 16px / 1 var(--font-heading); color: #0a0a0a; background: var(--orange); }
-.cs-steps li:last-child .cs-steps__n { box-shadow: 0 0 0 6px rgba(255, 79, 0, 0.18); } /* "Hand over" terminal */
+.cs-steps li:last-child .cs-steps__n { box-shadow: 0 0 0 6px rgba(251, 93, 5, 0.18); } /* "Hand over" terminal */
 .cs-steps h3 { font-size: 20px; margin: 6px 0 4px; }
 .cs-steps p { color: var(--text-muted); margin: 0; line-height: 1.6; }
 .cs-diagram { aspect-ratio: auto; padding: 28px; display: grid; gap: 18px; background: linear-gradient(160deg, #141418, #0c0c0e); }
 .cs-diagram__art { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; min-block-size: 180px; }
 .cs-node { padding: 14px 18px; border: 1px solid var(--glass-border); border-radius: 14px; background: var(--glass); font-weight: 600; font-size: 14px; }
-.cs-node--core { border-color: var(--orange); color: var(--orange); box-shadow: 0 0 24px rgba(255, 79, 0, 0.25); }
+.cs-node--core { border-color: var(--orange); color: var(--orange); box-shadow: 0 0 24px rgba(251, 93, 5, 0.25); }
 .cs-edge { inline-size: 36px; block-size: 2px; background: linear-gradient(90deg, var(--glass-border), var(--orange)); }
 .cs-diagram figcaption { color: var(--text-muted); font-size: 14px; line-height: 1.6; border-block-start: 1px solid var(--glass-border); padding-block-start: 14px; }
 
@@ -140,10 +140,10 @@ html.js .c8-nav { display: flex; }
 /* Lid over screens still to come: big outlined number; an orange beam on its edge wipes it off at centre */
 .c8-lid {
   position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none;
-  background: radial-gradient(80% 90% at 70% 50%, rgba(255, 79, 0, 0.1), transparent 70%), #0C1010;
+  background: radial-gradient(80% 90% at 70% 50%, rgba(251, 93, 5, 0.1), transparent 70%), #0B0B0B;
 }
-.c8-lid::before { content: attr(data-n); font: 700 clamp(90px, 11vw, 180px) / 1 var(--font-heading); letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px rgba(255, 79, 0, 0.55); }
-.c8-lid::after { content: ''; position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: 2px; background: var(--orange); box-shadow: 0 0 22px 4px rgba(255, 79, 0, 0.55); }
+.c8-lid::before { content: attr(data-n); font: 700 clamp(90px, 11vw, 180px) / 1 var(--font-heading); letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px rgba(251, 93, 5, 0.55); }
+.c8-lid::after { content: ''; position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: 2px; background: var(--orange); box-shadow: 0 0 22px 4px rgba(251, 93, 5, 0.55); }
 .is-flow .c8-lid { display: none; }
 
 /* Mouse drag (gallery.ts adds .can-drag; .has-cursor when the orange cursor bubble replaces the arrow) */
@@ -154,7 +154,7 @@ html.js .c8-nav { display: flex; }
 .c8-cursor {
   position: fixed; inset-block-start: 0; inset-inline-start: 0; z-index: 60; inline-size: 84px; block-size: 84px; margin: -42px 0 0 -42px;
   display: grid; place-items: center; border-radius: 50%; pointer-events: none; opacity: 0;
-  background: var(--orange); color: #130A06; box-shadow: 0 10px 30px -8px rgba(255, 79, 0, 0.6);
+  background: var(--orange); color: #0B0B0B; box-shadow: 0 10px 30px -8px rgba(251, 93, 5, 0.6);
   font: 600 13px / 1 var(--font-heading); letter-spacing: 0.02em;
 }
 
@@ -164,7 +164,7 @@ html.js .c8-nav { display: flex; }
   background: radial-gradient(closest-side, rgba(255, 255, 255, 0.16), transparent 70%);
 }
 /* Active screen: thin orange ring */
-.c8-device::after { content: ''; position: absolute; inset: 0; z-index: 4; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255, 79, 0, 0.6); opacity: 0; transition: opacity 0.4s var(--ease-standard); }
+.c8-device::after { content: ''; position: absolute; inset: 0; z-index: 4; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(251, 93, 5, 0.6); opacity: 0; transition: opacity 0.4s var(--ease-standard); }
 .c8-shot.is-active .c8-device::after { opacity: 1; }
 
 /* C9 · results */
@@ -185,7 +185,7 @@ html.js .c8-nav { display: flex; }
 /* ---- Wow 8 · C4 blinds / C5 split-flap / C6 live pipeline (lib/motion/case-wow.ts; motion-on only) ---- */
 .cs-line { will-change: transform; }
 .cs-blinds { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-rows: repeat(8, 1fr); pointer-events: none; }
-.cs-blinds i { display: block; background: linear-gradient(180deg, #161b1a, #0c1010); border-block-end: 1px solid rgba(255, 79, 0, 0.18); transform-origin: 50% 0; backface-visibility: hidden; }
+.cs-blinds i { display: block; background: linear-gradient(180deg, #191919, #0B0B0B); border-block-end: 1px solid rgba(251, 93, 5, 0.18); transform-origin: 50% 0; backface-visibility: hidden; }
 .cs-loss.is-wow { position: relative; border-inline-start-color: transparent; }
 .cs-loss__bar { position: absolute; inset-block: 0; inset-inline-start: -3px; inline-size: 3px; background: var(--orange); transform-origin: 50% 0; }
 .cs-loss__seg { position: relative; display: inline-block; }
@@ -195,12 +195,12 @@ html.js .c8-nav { display: flex; }
 
 .cs-challenges.is-wow li { overflow: hidden; will-change: transform; }
 .cs-challenges.is-wow .cs-challenges__n { display: block; inline-size: fit-content; font-variant-numeric: tabular-nums; min-inline-size: 2ch; backface-visibility: hidden; }
-.cs-ch-line { position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 2px; background: linear-gradient(90deg, var(--orange), rgba(255, 79, 0, 0.15)); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+.cs-ch-line { position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 2px; background: linear-gradient(90deg, var(--orange), rgba(251, 93, 5, 0.15)); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
 
 .cs-steps.is-wow { position: relative; }
 .cs-steps.is-wow > li { position: relative; z-index: 1; }
 .cs-rail { position: absolute; inset-inline-start: 19px; inline-size: 2px; background: var(--glass-border); border-radius: 2px; z-index: 0; }
-.cs-rail i { position: absolute; inset: 0; background: var(--orange); transform-origin: 50% 0; transform: scaleY(0); box-shadow: 0 0 10px rgba(255, 79, 0, 0.6); }
+.cs-rail i { position: absolute; inset: 0; background: var(--orange); transform-origin: 50% 0; transform: scaleY(0); box-shadow: 0 0 10px rgba(251, 93, 5, 0.6); }
 .cs-steps.is-wow .cs-steps__n { transition: transform 0.5s var(--ease-decelerate), opacity 0.4s var(--ease-standard); transform: scale(0.82); opacity: 0.45; }
 .cs-steps.is-wow h3, .cs-steps.is-wow p { transition: opacity 0.4s var(--ease-standard); opacity: 0.45; }
 .cs-steps.is-wow li.is-on .cs-steps__n { transform: scale(1); opacity: 1; }
@@ -208,7 +208,7 @@ html.js .c8-nav { display: flex; }
 
 .cs-diagram__art.is-wow .cs-node { position: relative; transition: border-color 0.35s var(--ease-standard), color 0.35s var(--ease-standard); }
 .cs-diagram__art.is-wow .cs-node::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0;
-  box-shadow: 0 0 0 1px var(--orange), 0 0 26px rgba(255, 79, 0, 0.5); transition: opacity 0.4s var(--ease-standard); }
+  box-shadow: 0 0 0 1px var(--orange), 0 0 26px rgba(251, 93, 5, 0.5); transition: opacity 0.4s var(--ease-standard); }
 .cs-diagram__art.is-wow .cs-node.is-lit::after, .cs-diagram__art.is-wow .cs-node.is-hot::after { opacity: 1; }
 .cs-diagram__art.is-wow .cs-edge { position: relative; inline-size: clamp(36px, 5vw, 64px); transform-origin: 0 50%; }
 @media (max-width: 599px) {
@@ -218,7 +218,7 @@ html.js .c8-nav { display: flex; }
   .cs-diagram__art.is-wow .cs-packet { inset-block-start: 0; inset-inline-start: 50%; margin: -4px 0 0 -4px; }
 }
 .cs-packet { position: absolute; inset-block-start: 50%; inset-inline-start: 0; inline-size: 8px; block-size: 8px; margin: -4px 0 0 -4px; border-radius: 50%; opacity: 0; pointer-events: none;
-  background: #FFB27A; box-shadow: 0 0 10px 3px rgba(255, 79, 0, 0.75); }
+  background: #FFB581; box-shadow: 0 0 10px 3px rgba(251, 93, 5, 0.75); }
 
 /* ---- Wow 8 · C9 instrument readout / C10 magnetic assembly / C11 dealt deck (lib/motion/case-wow.ts) ---- */
 .cs-results.is-wow .metric { position: relative; overflow: hidden; isolation: isolate; will-change: transform; }
@@ -228,12 +228,12 @@ html.js .c8-nav { display: flex; }
 .m-scan { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 30%; z-index: 2; pointer-events: none; opacity: 0;
   background: linear-gradient(100deg, transparent, rgba(255, 140, 80, 0.22) 45%, rgba(255, 255, 255, 0.35) 50%, rgba(255, 140, 80, 0.22) 55%, transparent); }
 .m-spot { position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 260px; block-size: 260px; margin: -130px 0 0 -130px; z-index: -1;
-  border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(closest-side, rgba(255, 79, 0, 0.16), transparent 75%); }
+  border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(closest-side, rgba(251, 93, 5, 0.16), transparent 75%); }
 
 .cs-stack.is-wow .stackchip { will-change: transform, opacity; }
 .cs-stack.is-wow .stackchip__in { will-change: transform; transition: border-color 0.3s var(--ease-standard), color 0.3s var(--ease-standard); }
 .stackchip__glow { position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0;
-  box-shadow: 0 0 0 1px var(--orange), 0 0 22px rgba(255, 79, 0, 0.45); }
+  box-shadow: 0 0 0 1px var(--orange), 0 0 22px rgba(251, 93, 5, 0.45); }
 @media (hover: hover) and (pointer: fine) { .cs-stack.is-wow .stackchip__in:hover { border-color: var(--orange); color: var(--orange-ink); } }
 
 .cs-team.is-wow .card-member { transition: opacity 0.45s var(--ease-standard); will-change: transform; } /* GSAP owns transform */
@@ -273,7 +273,7 @@ html.js .c8-nav { display: flex; }
 /* C14 · CTA */
 #c14-cta { text-align: center; border-block-start: 1px solid var(--glass-border); overflow: hidden; }
 #c14-cta h2 { margin-inline: auto; max-inline-size: none; }
-#c14-cta .glow { background: radial-gradient(640px 360px at 50% 70%, rgba(255, 79, 0, 0.14), transparent 70%); }
+#c14-cta .glow { background: radial-gradient(640px 360px at 50% 70%, rgba(251, 93, 5, 0.14), transparent 70%); }
 .cs-cta__sub { color: var(--text-muted); margin-block-start: 12px; font-size: 18px; }
 .cs-cta__row { display: flex; gap: 20px; justify-content: center; align-items: center; flex-wrap: wrap; margin-block-start: 28px; }
 .cs-cta__mail { color: var(--text-muted); }

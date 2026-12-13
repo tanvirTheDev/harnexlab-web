@@ -22,7 +22,7 @@
 .hero-overlay {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
-    radial-gradient(80% 60% at 50% 18%, rgba(255, 79, 0, 0.16), transparent 70%),
+    radial-gradient(80% 60% at 50% 18%, rgba(251, 93, 5, 0.16), transparent 70%),
     linear-gradient(180deg, rgba(10, 10, 10, 0.62) 0%, rgba(10, 10, 10, 0.4) 38%, rgba(10, 10, 10, 0.82) 100%);
 } /* R-M15: .62/.40/.82 dark floor under nav + headline over ANY frame; brand overlay = the .16 radial */
 .hero-overlay::after { /* Tier 1 / pre-WebGL: calm backdrop behind the logo (the shader does this itself once drawing) */
@@ -43,7 +43,7 @@
 .hero::after {
   content: ''; position: absolute; z-index: 1; pointer-events: none;
   inset-inline-start: 74%; inset-block-start: 52%; inline-size: min(46vw, 560px); aspect-ratio: 1; translate: -50% -50%;
-  background: radial-gradient(closest-side, rgba(255, 79, 0, 0.22), rgba(255, 79, 0, 0.06) 55%, transparent 72%);
+  background: radial-gradient(closest-side, rgba(251, 93, 5, 0.22), rgba(251, 93, 5, 0.06) 55%, transparent 72%);
   transition: opacity 0.6s ease-out;
 }
 .hero[data-gl='on']::after { opacity: 0; }
@@ -98,7 +98,7 @@
     radial-gradient(640px 380px at 12% 8%, var(--glow-orange-section), transparent 70%),
     radial-gradient(560px 360px at 92% 92%, var(--glow-purple-section), transparent 70%); }
 .glow--cta { background:
-  radial-gradient(720px 420px at 50% 60%, rgba(255, 79, 0, 0.16), transparent 70%),
+  radial-gradient(720px 420px at 50% 60%, rgba(251, 93, 5, 0.16), transparent 70%),
   radial-gradient(640px 400px at 20% 90%, rgba(139, 92, 246, 0.1), transparent 70%); }
 #h6-solve, #h3-team, #h14-cta { overflow: hidden; }
 
@@ -122,7 +122,7 @@
 .marquee-row > .card-member { flex: 0 0 200px; scroll-snap-align: start; }
 .team-more { margin: 24px 0 0; }
 /* Photo slot */
-.card-member__photo { position: relative; overflow: hidden; background: radial-gradient(120% 80% at 25% 10%, rgba(255, 79, 0, 0.22), transparent 60%), linear-gradient(165deg, #171a22, #0b0c10); }
+.card-member__photo { position: relative; overflow: hidden; background: radial-gradient(120% 80% at 25% 10%, rgba(251, 93, 5, 0.22), transparent 60%), linear-gradient(165deg, #171a22, #0b0c10); }
 .ph { position: absolute; inset: 0; display: grid; place-items: center; }
 .ph__mark { inline-size: 44%; block-size: auto; opacity: 0.2; }
 .ph__mark path:first-child { fill: var(--orange); }
@@ -173,13 +173,13 @@ html.motion-on .marquee-row.is-marquee {
 .step .n { font: 600 13px/1 var(--font-body); color: var(--text); margin-block-end: 10px; border-block-end: 2px solid var(--orange); display: inline-block; padding-block-end: 4px; }
 .step h3 { font-size: 20px; font-weight: 600; margin-block-end: 6px; }
 .step p { font-size: 15px; color: var(--text-muted); }
-.step.terminal { border-color: rgba(255, 79, 0, 0.4); }
+.step.terminal { border-color: rgba(251, 93, 5, 0.4); }
 /* Injected by the motion layer; opacity-tweened (transform/opacity only). */
-.step-lit { position: absolute; inset: 0; border-radius: inherit; border: 1px solid rgba(255, 79, 0, 0.4); background: radial-gradient(120% 100% at 50% 0%, rgba(255, 79, 0, 0.07), transparent 60%); opacity: 0; pointer-events: none; }
+.step-lit { position: absolute; inset: 0; border-radius: inherit; border: 1px solid rgba(251, 93, 5, 0.4); background: radial-gradient(120% 100% at 50% 0%, rgba(251, 93, 5, 0.07), transparent 60%); opacity: 0; pointer-events: none; }
 @media (max-width: 899px) { .steps { grid-template-columns: 1fr; } }
 
 /* ============ H8 · Ownership banner ============ */
-.banner { background: #000; border-block: 1px solid rgba(255, 79, 0, 0.5); text-align: center; padding-block: var(--space-8); }
+.banner { background: #000; border-block: 1px solid rgba(251, 93, 5, 0.5); text-align: center; padding-block: var(--space-8); }
 .banner h2 { font-size: clamp(30px, 4.4vw, 44px); color: var(--orange); }
 .banner p { color: var(--text); max-inline-size: 640px; margin: 10px auto 0; }
 
@@ -196,12 +196,12 @@ html.motion-on .marquee-row.is-marquee {
    with an orange ring; the others dim so it takes the spotlight. Touch screens keep the plain grid. */
 .culture-ph figcaption {
   position: absolute; inset-inline: 0; inset-block-end: 0; z-index: 1; padding: 36px 14px 12px; pointer-events: none;
-  font-size: 13px; font-weight: 500; line-height: 1.35; color: #F7F7EF; background: linear-gradient(transparent, rgba(8, 12, 10, 0.82));
+  font-size: 13px; font-weight: 500; line-height: 1.35; color: #F7F7F7; background: linear-gradient(transparent, rgba(8, 8, 8, 0.82));
   opacity: 0; transform: translateY(10px);
 }
 .culture-ph::after {
   content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
-  box-shadow: inset 0 0 0 1.5px rgba(255, 79, 0, 0.75); opacity: 0;
+  box-shadow: inset 0 0 0 1.5px rgba(251, 93, 5, 0.75); opacity: 0;
 }
 @media (hover: hover) and (pointer: fine) {
   .culture-ph { transition: opacity 0.4s var(--ease-standard), transform 0.5s var(--ease-decelerate); }
@@ -245,7 +245,7 @@ html.motion-on .marquee-row.is-marquee {
 .mail-link { color: var(--text-muted); text-decoration: none; font-size: 15px; min-block-size: 44px; display: inline-flex; align-items: center; }
 .mail-link:hover { color: var(--text); text-decoration: underline; }
 /* Cursor light (M8): added by the motion layer; no backdrop-filter, no new neon surface. */
-.cursor-light { position: absolute; inline-size: 520px; block-size: 520px; margin: -260px 0 0 -260px; inset-inline-start: 0; inset-block-start: 0; border-radius: 50%; background: radial-gradient(circle, rgba(255, 79, 0, 0.14) 0%, rgba(255, 79, 0, 0.05) 45%, transparent 70%); mix-blend-mode: screen; pointer-events: none; z-index: 1; opacity: 0; will-change: transform; }
+.cursor-light { position: absolute; inline-size: 520px; block-size: 520px; margin: -260px 0 0 -260px; inset-inline-start: 0; inset-block-start: 0; border-radius: 50%; background: radial-gradient(circle, rgba(251, 93, 5, 0.14) 0%, rgba(251, 93, 5, 0.05) 45%, transparent 70%); mix-blend-mode: screen; pointer-events: none; z-index: 1; opacity: 0; will-change: transform; }
 /* Word-rise spans (revert on complete) */
 .w-rise { display: inline-block; }
 
@@ -262,7 +262,7 @@ html.motion-on .marquee-row.is-marquee {
   content: ''; position: absolute; inset: 0; transition: opacity 0.9s ease-out;
   background:
     radial-gradient(46% 9% at 74% 47%, rgba(255, 214, 170, 0.55), rgba(255, 130, 50, 0.32) 45%, transparent 75%),
-    radial-gradient(62% 22% at 76% 48%, rgba(255, 79, 0, 0.30), rgba(255, 79, 0, 0.08) 60%, transparent 80%),
+    radial-gradient(62% 22% at 76% 48%, rgba(251, 93, 5, 0.30), rgba(251, 93, 5, 0.08) 60%, transparent 80%),
     radial-gradient(40% 20% at 62% 74%, rgba(40, 90, 255, 0.16), transparent 75%);
 }
 .hero2-media.is-gl::before { opacity: 0; }
@@ -279,7 +279,7 @@ html.motion-on .marquee-row.is-marquee {
   align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; margin: 0;
   padding: 9px 18px; border-radius: 999px; font-size: 15px; color: rgba(255, 255, 255, 0.86);
   border: 1px solid transparent;
-  background: linear-gradient(#050505, #050505) padding-box, linear-gradient(90deg, #ff4f00, #3b6cff) border-box;
+  background: linear-gradient(#050505, #050505) padding-box, linear-gradient(90deg, #FB5D05, #3b6cff) border-box;
 }
 .hero2-dot { inline-size: 11px; block-size: 11px; border-radius: 50%; background: var(--orange); flex: none; }
 .hero2-main { max-inline-size: 960px; }
@@ -306,7 +306,7 @@ html.motion-on .marquee-row.is-marquee {
   .hero2-strip ul { flex-wrap: wrap; gap: 6px 18px; }
   .hero2-media::before { background:
     radial-gradient(70% 7% at 70% 36%, rgba(255, 214, 170, 0.5), rgba(255, 130, 50, 0.3) 45%, transparent 75%),
-    radial-gradient(90% 16% at 70% 38%, rgba(255, 79, 0, 0.28), transparent 80%); }
+    radial-gradient(90% 16% at 70% 38%, rgba(251, 93, 5, 0.28), transparent 80%); }
 }
 
 /* ============ /work listing (W1–W7) ============ */
@@ -350,7 +350,7 @@ html.motion-on .marquee-row.is-marquee {
 .work-empty .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .work-faq { padding-block: 24px 56px; }
 .work-faq h2, .work-cta h2 { font-size: clamp(26px, 3.2vw, 38px); margin-block-end: 20px; }
-.work-cta { padding-block: 56px 88px; text-align: center; border-block-start: 1px solid var(--glass-border); background: radial-gradient(60% 120% at 50% 100%, rgba(255, 79, 0, 0.12), transparent 70%); }
+.work-cta { padding-block: 56px 88px; text-align: center; border-block-start: 1px solid var(--glass-border); background: radial-gradient(60% 120% at 50% 100%, rgba(251, 93, 5, 0.12), transparent 70%); }
 /* Team cards: compact so two rows stay a calm band, not a wall. */
 #h3-team .card-member__body { padding: 14px; }
 #h3-team .card-member__name { font-size: 16px; }
@@ -369,7 +369,7 @@ html.motion-on .marquee-row.is-marquee {
 :is(#h3-team, #l2-members).has-tilt .card-member { transition: opacity 0.45s var(--ease-standard); will-change: transform; } /* GSAP owns transform */
 :is(#h3-team, #l2-members) .card-member::before { /* gradient ring */
   content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: 1.5px; pointer-events: none;
-  background: linear-gradient(140deg, var(--orange), rgba(255, 79, 0, 0.1) 38%, rgba(255, 236, 220, 0.55) 68%, var(--orange));
+  background: linear-gradient(140deg, var(--orange), rgba(251, 93, 5, 0.1) 38%, rgba(255, 236, 220, 0.55) 68%, var(--orange));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   opacity: 0; transition: opacity 0.4s var(--ease-standard);
@@ -379,7 +379,7 @@ html.motion-on .marquee-row.is-marquee {
 .cm-mono { inset: 0; background: #777; mix-blend-mode: saturation; opacity: 0; transition: opacity 0.7s var(--ease-standard); }
 .cm-spot {
   inset-block-start: 0; inset-inline-start: 0; inline-size: 240px; block-size: 240px; margin: -120px 0 0 -120px; z-index: 1;
-  border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 200, 160, 0.42), rgba(255, 79, 0, 0.16) 50%, transparent 100%);
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 200, 160, 0.42), rgba(251, 93, 5, 0.16) 50%, transparent 100%);
   mix-blend-mode: screen; opacity: 0; transition: opacity 0.4s var(--ease-standard);
 }
 .cm-cta {
@@ -442,7 +442,7 @@ html.motion-on #h3-team .marquee-row.is-marquee { padding-block: 22px 26px; marg
 .stk-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 70%, rgba(12, 12, 14, 0.6)); pointer-events: none; }
 .stk-info {
   display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: clamp(24px, 3vw, 44px);
-  background: radial-gradient(90% 70% at 100% 0%, rgba(255, 79, 0, 0.14), transparent 60%);
+  background: radial-gradient(90% 70% at 100% 0%, rgba(251, 93, 5, 0.14), transparent 60%);
 }
 .stk-count { margin-block-end: auto; font-size: 13px; letter-spacing: 0.12em; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .stk-count b { color: var(--orange); font-size: 15px; font-weight: 600; }
@@ -456,7 +456,7 @@ html.motion-on #h3-team .marquee-row.is-marquee { padding-block: 22px 26px; marg
 /* Closing panel */
 .stk-card--end {
   grid-template-columns: 1fr; place-content: center; gap: 14px; padding: clamp(28px, 5vw, 72px); block-size: min(44vh, 380px);
-  background: radial-gradient(120% 120% at 0% 100%, #c23a00, transparent 60%), linear-gradient(135deg, #ff6a26, #ff4f00 55%, #d84300);
+  background: radial-gradient(120% 120% at 0% 100%, #BE4500, transparent 60%), linear-gradient(135deg, #FF7526, #FB5D05 55%, #D84F00);
   border-color: transparent; color: #0a0a0a;
 }
 .stk-card--end .stk-progress { background: #0a0a0a; }
@@ -494,16 +494,16 @@ html.motion-on #h3-team .marquee-row.is-marquee { padding-block: 22px 26px; marg
 }
 #h7-method.is-fly .step::after { /* ghost numeral */
   content: attr(data-step); position: absolute; inset-block-start: -18px; inset-inline-end: 18px; pointer-events: none;
-  font: 700 170px / 1 var(--font-heading); color: transparent; -webkit-text-stroke: 1px rgba(255, 79, 0, 0.32); letter-spacing: -0.04em;
+  font: 700 170px / 1 var(--font-heading); color: transparent; -webkit-text-stroke: 1px rgba(251, 93, 5, 0.32); letter-spacing: -0.04em;
 }
 #h7-method.is-fly .step h3 { font-size: 40px; letter-spacing: -0.01em; margin-block: 6px 10px; }
 #h7-method.is-fly .step p { font-size: 18px; line-height: 1.55; max-inline-size: 34ch; }
-#h7-method.is-fly .step.is-lit { border-color: rgba(255, 79, 0, 0.55); }
+#h7-method.is-fly .step.is-lit { border-color: rgba(251, 93, 5, 0.55); }
 .fly-tunnel { position: absolute; inset-inline: 0; perspective: 1000px; perspective-origin: 50% 46%; transform-style: preserve-3d; pointer-events: none; z-index: 0; }
 .fly-ring {
   position: absolute; inset-inline-start: 50%; inset-block-start: 50%; inline-size: min(1100px, 86vw); block-size: 100%; translate: -50% -50%;
-  border: 1px solid rgba(255, 79, 0, 0.28); border-radius: 36px; opacity: 0; will-change: transform, opacity;
-  box-shadow: inset 0 0 60px rgba(255, 79, 0, 0.05);
+  border: 1px solid rgba(251, 93, 5, 0.28); border-radius: 36px; opacity: 0; will-change: transform, opacity;
+  box-shadow: inset 0 0 60px rgba(251, 93, 5, 0.05);
 }
 
 /* ============ Wow 4 · H5 particle stats canvas (lib/motion/particles.ts, decorative tier only) ============ */
@@ -514,7 +514,7 @@ html.motion-on #h3-team .marquee-row.is-marquee { padding-block: 22px 26px; marg
 .cta-rise { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
 .cta-rise__dome {
   position: absolute; inset-inline: 8%; inset-block-end: -38%; block-size: 85%; border-radius: 50%; transform-origin: 50% 100%;
-  background: radial-gradient(50% 50% at 50% 50%, rgba(255, 79, 0, 0.16), rgba(255, 79, 0, 0.06) 55%, transparent 72%); opacity: 0;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(251, 93, 5, 0.16), rgba(251, 93, 5, 0.06) 55%, transparent 72%); opacity: 0;
 }
 .cta-rise__line {
   position: absolute; inset-inline: 12%; inset-block-end: 22%; block-size: 1px; transform-origin: 50% 50%; opacity: 0;
@@ -526,5 +526,5 @@ html.motion-on #h3-team .marquee-row.is-marquee { padding-block: 22px 26px; marg
   position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 55%; overflow: hidden; pointer-events: none; opacity: 0;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%, #000 55%, transparent); mask-image: linear-gradient(90deg, transparent, #000 45%, #000 55%, transparent);
 }
-.kw-sheen__txt { position: absolute; inset-block-start: 0; inset-inline-start: 0; white-space: nowrap; color: #fff3ea; text-shadow: 0 0 18px rgba(255, 150, 90, 0.6); }
+.kw-sheen__txt { position: absolute; inset-block-start: 0; inset-inline-start: 0; white-space: nowrap; color: #FF8A3D; text-shadow: 0 0 18px rgba(255, 150, 90, 0.6); } /* light orange: a near-white sheen made letters vanish on the white theme */
 .btn--primary.is-ignite::after { opacity: 1; transition-duration: 0.25s; }
