@@ -5,6 +5,7 @@
 @import './case.css';
 @import './lab.css';
 @import './contact.css';
+@import './insights.css';
 @import './theme.css'; /* palette from the harnexlab.com reference; remove to restore the dark theme */
 
 /* Map DS tokens into Tailwind v4 by reference. Never hard-code values here. */

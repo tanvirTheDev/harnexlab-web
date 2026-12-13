@@ -2,8 +2,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FaqAccordion, GlassCard, StatsStrip } from '@/components/ds';
 import { culture, faq, finalCta, insights, method, ownership, solve, stats } from '@/content/home';
+import { authorOf, posts } from '@/content/insights';
 import { labCopy } from '@/content/lab';
-import { labMedia, media } from '@/content/media';
+import { coverOf } from '@/components/insights/parts';
+import { labMedia } from '@/content/media';
 import { Film } from '@/components/lab/parts';
 import { site } from '@/content/site';
 import { Button } from '@/components/ds';
@@ -112,7 +114,8 @@ export function Culture() {
 
 /** H12. Latest posts; the section is simply absent when there are none. */
 export function Insights() {
-  if (insights.posts.length === 0) return null;
+  const latest = posts.slice(0, 3);
+  if (latest.length === 0) return null;
   return (
     <section id="h12-insights" className="home-sec" aria-labelledby="h12-title">
       <div className="container">
@@ -121,8 +124,8 @@ export function Insights() {
           {insights.title}
         </h2>
         <div className="posts">
-          {insights.posts.map((p) => {
-            const c = media[p.cover];
+          {latest.map((p) => {
+            const c = coverOf(p);
             return (
               <Link key={p.slug} className="post" href={`/insights/${p.slug}`} prefetch={false}>
                 <div className="post__media">
@@ -130,7 +133,10 @@ export function Insights() {
                 </div>
                 <div className="post__body">
                   <strong>{p.title}</strong>
-                  <div className="post__meta">{p.meta}</div>
+                  <div className="post__meta">
+                    {authorOf(p).name} · {p.date}
+                    {p.type === 'article' && ` · ${p.minutes}`}
+                  </div>
                 </div>
               </Link>
             );

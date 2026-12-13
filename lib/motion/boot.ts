@@ -12,6 +12,7 @@ import { ctaLight } from './ctalight';
 import { decorative } from './decor';
 import { footerWow } from './footer';
 import { galleryReel } from './gallery';
+import { insightsWow } from './insights';
 import type { CapabilityGate } from './gate';
 import { marquee } from './marquee';
 import { particleStats } from './particles';
@@ -68,6 +69,7 @@ export default function boot(gate: CapabilityGate, opts: { navigate?: (href: str
   galleryReel(ctx); // wow 7
   caseWow(ctx); // wow 8: C9 readout, C10 assembly, C11 deal
   contactWow(ctx); // wow 9: /contact
+  insightsWow(ctx); // wow 10: /insights + articles
   particleStats(ctx); // wow 4: must claim its numbers before count-up
   countUps(ctx);
   marquee(ctx);

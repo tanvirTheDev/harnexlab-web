@@ -131,11 +131,7 @@ export const culture = {
 export const insights = {
   eyebrow: 'Insights',
   title: 'Latest thinking',
-  posts: [
-    { slug: 'post-01', title: '[Article title]', meta: '[Author name] · [Date] · [__ min read]', cover: 'postCover1' as const },
-    { slug: 'post-02', title: '[Article title]', meta: '[Author name] · [Date] · [__ min read]', cover: 'postCover2' as const },
-    { slug: 'post-03', title: '[Video title]', meta: '[Author name] · [Date]', cover: 'postCover3' as const },
-  ],
+  // The cards come from content/insights.ts (latest 3).
 };
 
 /* ---------- H13 · FAQ (JSON-LD only for answers that are real, never for [bracketed] ones) ---------- */
