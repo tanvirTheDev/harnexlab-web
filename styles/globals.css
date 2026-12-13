@@ -9,6 +9,7 @@
 @import './services.css';
 @import './industries.css';
 @import './sprint.css';
+@import './trust.css';
 @import './theme.css'; /* palette from the harnexlab.com reference; remove to restore the dark theme */
 
 /* Map DS tokens into Tailwind v4 by reference. Never hard-code values here. */

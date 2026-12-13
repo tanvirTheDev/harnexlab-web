@@ -21,6 +21,7 @@ import { register } from './registry';
 import { servicesWow } from './services';
 import { industriesWow } from './industries';
 import { sprintWow } from './sprint';
+import { trustWow } from './trust';
 import { stackDeck } from './stack';
 import { teamHover } from './team-hover';
 import { teamWall } from './wall';
@@ -89,6 +90,7 @@ export default function boot(gate: CapabilityGate, opts: { navigate?: (href: str
   servicesWow(ctx); // wow 11: /services + service pages
   industriesWow(ctx); // wow 12: /industries + industry pages
   sprintWow(ctx); // wow 13: /sprint
+  trustWow(ctx); // wow 14: /security, /privacy-policy, 404
   particleStats(ctx); // wow 4: must claim its numbers before count-up
   countUps(ctx);
   marquee(ctx);

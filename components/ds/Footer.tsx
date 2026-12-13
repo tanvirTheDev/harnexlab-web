@@ -108,9 +108,10 @@ export function SiteFooter({ badges = [], labelSuffix = '' }: { badges?: BadgeDa
           <span>© 2026 {site.name}</span>
           <span className="footer-legal__links">
             <Link prefetch={false} href="/privacy-policy">Privacy Policy</Link>
-            <a href="#cookie-preferences" data-cookie-preferences>
-              Cookie preferences
-            </a>
+            {/* The site sets no cookies today. Add a consent banner here before adding analytics or other trackers. */}
+            <Link prefetch={false} href="/privacy-policy#cookies">
+              Cookies
+            </Link>
           </span>
           <a className="back-top" href="#" data-back-top>
             Back to top <span aria-hidden="true">↑</span>
