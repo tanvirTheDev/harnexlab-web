@@ -2,6 +2,8 @@ import type { NextConfig } from 'next';
 
 const config: NextConfig = {
   reactStrictMode: true,
+  // Dev only: lets a phone on the same Wi-Fi open the local preview.
+  allowedDevOrigins: ['192.168.*.*'],
   poweredByHeader: false,
   images: { formats: ['image/avif', 'image/webp'] },
   async headers() {

@@ -2,7 +2,8 @@
 .hero {
   position: relative;
   isolation: isolate;
-  min-block-size: min(88vh, 860px);
+  min-block-size: 100vh;
+  min-block-size: 100svh; /* full screen; svh keeps phone browser bars from pushing content out of view */
   display: flex;
   align-items: center;
   padding-block: calc(var(--header-h) + 48px) 72px;
@@ -71,7 +72,7 @@
 }
 @media (max-width: 767px) {
   /* Mobile: a reserved slot under the trust chips carries the mark, so text never sits on the glass and nothing shifts. */
-  .hero { min-block-size: auto; padding-block: calc(var(--header-h) + 40px) 300px; align-items: flex-start; }
+  .hero { padding-block: calc(var(--header-h) + 40px) 300px; align-items: flex-start; }
   .hero-actions .btn { flex: 1 1 100%; }
   .hero-trust { border-radius: 20px; }
   .hero-trust .trust-chip + .trust-chip::before { display: none; } /* N2: no dangling separators when chips wrap */
